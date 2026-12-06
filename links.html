@@ -114,6 +114,31 @@
       flex-shrink: 0;
       background: rgba(127, 154, 120, 0.14);
     }
+    .thumb-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #f5ebe4;
+      border: 1px solid rgba(160, 126, 108, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb-box img.contain {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+      display: block;
+    }
+    .thumb-box img.cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .card.primary .icon-box {
       background: rgba(255, 255, 255, 0.15);
     }
@@ -192,7 +217,9 @@
       <div class="section-label">정품 회원가 혜택 구매</div>
 
       <a class="card" href="https://doterra.me/sn0x9T" target="_blank" rel="noopener noreferrer">
-        <div class="icon-box">💧</div>
+        <div class="thumb-box">
+          <img class="contain" src="/assets/prod-frankincense.png" alt="도테라 프랑킨센스 15mL" />
+        </div>
         <div class="meta">
           <div class="title">프랑킨센스 15mL 구매하기</div>
           <div class="sub">회원가 할인 · 무료배송 (정가 대비 ₩28,000↓)</div>
@@ -201,7 +228,9 @@
       </a>
 
       <a class="card" href="https://doterra.me/-GIAFm" target="_blank" rel="noopener noreferrer">
-        <div class="icon-box">✨</div>
+        <div class="thumb-box">
+          <img class="cover" src="/assets/prod-stick.jpg" alt="도테라 프랑킨센스 스틱 30g" />
+        </div>
         <div class="meta">
           <div class="title">프랑킨센스 스틱 30g 구매하기</div>
           <div class="sub">바르는 밤 타입 · 회원가 할인 (정가 대비 ₩15,000↓)</div>
