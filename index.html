@@ -3697,19 +3697,61 @@ var AromaEngine = (function () {
 /* =========================================================================
    6. askAromaAI() — 어댑터. demo 엔진  <->  Supabase Edge Function(실제 LLM)
    ========================================================================= */
+
+/* ---------- 최근 대화 맥락(멀티턴) 요약 ----------
+   대화창의 최근 6턴을 '질문 + 답변 요약(intro·추천 오일·레시피 제목)'으로 줄여
+   서버에 함께 보낸다. 턴당 340자·질문 120자로 잘라 토큰 비용을 아낀다. */
+var CHAT_HISTORY_TURNS = 6;
+var CHAT_TURN_MAX = 340;
+
+function clipText(s, n) {
+  s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  return s.length > n ? s.slice(0, n - 1) + '…' : s;
+}
+
+function summariseAnswer(a, lang) {
+  if (!a) return '';
+  var names = (a.oils || []).map(function (id) {
+    var o = oilById(id);
+    return o ? (o.name[lang] || o.name.ko) : '';
+  }).filter(Boolean);
+  var label = lang === 'en' ? { o: 'Oils', r: 'Recipe' } : (lang === 'ja' ? { o: 'オイル', r: 'レシピ' } : { o: '추천 오일', r: '레시피' });
+  var parts = [];
+  if (a.intro) parts.push(clipText(a.intro, 200));
+  if (names.length) parts.push(label.o + ': ' + names.join(', '));
+  if (a.recipe && a.recipe.t) parts.push(label.r + ': ' + a.recipe.t);
+  return clipText(parts.join(' / '), CHAT_TURN_MAX);
+}
+
+function buildChatHistory() {
+  var t = state.thread, out = [], pending = null;
+  for (var i = 0; i < t.length; i++) {
+    if (t[i].role === 'me') {
+      pending = t[i].text;
+    } else if (t[i].role === 'ai' && pending) {
+      out.push({ q: clipText(pending, 120), a: summariseAnswer(t[i].answer, state.lang) });
+      pending = null;
+    }
+  }
+  return out.slice(-CHAT_HISTORY_TURNS);
+}
+
 async function askAromaAI(query, opts) {
   opts = opts || {};
   var lang = opts.lang || state.lang;
+  var history = opts.history || [];
 
   if (CONFIG.apiBase) {
     try {
       var headers = { 'Content-Type': 'application/json' };
       var token = getSessionToken();
       if (token) headers.Authorization = 'Bearer ' + token;
+      var payload = { query: query, lang: lang, mode: 'rag' };
+      if (history.length) payload.history = history;   /* 첫 질문이면 비우고, 이어 물을 때만 */
       var res = await fetch(CONFIG.apiBase, {
         method: 'POST',
         headers: headers,
-        body: JSON.stringify({ query: query, lang: lang, mode: 'rag' })
+        body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var data = await res.json();
@@ -4148,6 +4190,8 @@ async function ask(text) {
   el.send.disabled = true;
   el.input.value = '';
 
+  var history = buildChatHistory();   /* 내 질문을 넣기 전의 앞 대화만 맥락으로 */
+
   state.thread.push({ role: 'me', text: text });
   state.quota.used += 1;
   saveQuota();
@@ -4158,7 +4202,7 @@ async function ask(text) {
   var started = Date.now();
   var ans = null;
   try {
-    ans = await askAromaAI(text, { lang: state.lang });
+    ans = await askAromaAI(text, { lang: state.lang, history: history });
   } catch (e) {
     ans = AromaEngine.answer(text, state.lang);
   }

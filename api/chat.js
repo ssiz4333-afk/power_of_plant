@@ -4,10 +4,30 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { query, lang = 'ko' } = req.body || {};
+  const { query, lang = 'ko', history } = req.body || {};
   if (!query || typeof query !== 'string') {
     return res.status(400).json({ error: 'Query is required' });
   }
+
+  /* ---------- 최근 대화 맥락(멀티턴) 정리 ----------
+     프론트가 보낸 history를 최근 6턴까지만 남기고, 각 턴도 400자로 잘라
+     프롬프트가 길어지지 않게 한다(토큰 비용·응답 속도 보호). */
+  const clampText = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+  const turns = (Array.isArray(history) ? history : [])
+    .slice(-6)
+    .map((h) => {
+      const q = clampText(h && (h.q || h.question || h.query), 200);
+      const a = clampText(h && (h.a || h.answer || h.summary), 400);
+      return { q, a };
+    })
+    .filter((t) => t.q || t.a);
+
+  const historyBlock = turns.length
+    ? turns.map((t, i) => `- ${i + 1}턴 사용자: ${t.q || '(요약 없음)'}\n  답변 요약: ${t.a || '(요약 없음)'}`).join('\n')
+    : '* 이번이 이 대화의 첫 질문입니다. 이전 맥락이 없으니 질문 하나만으로 판단하세요.';
+
+  /* 후속 질문에서도 앞 대화의 주제(미네랄 등)를 이어받도록 최근 사용자 질문 2개까지 함께 본다 */
+  const contextHay = [query].concat(turns.slice(-2).map((t) => t.q)).join(' ');
 
   const apiKey = process.env.GEMINI_API_KEY || process.env.gemini_api_key;
   if (!apiKey) {
@@ -19,6 +39,35 @@ export default async function handler(req, res) {
 
   const systemInstruction = `당신은 도테라(dōTERRA) 에센셜 오일 전문 AI 상담사 '식물의 힘'입니다.
 사용자의 증상, 감정, 상황(어린이/성인/수면/피부/소화/여성·남성 시크릿 케어 등)을 깊이 이해하고, 아래 보유 오일 ID 및 전문 레시피 지식을 바탕으로 가장 잘 맞는 오일과 실제 활용 레시피, 주의사항을 따뜻하고 전문적으로 안내하세요.
+
+[이전 대화 맥락 — 이어 말하기(멀티턴)]
+아래는 같은 대화에서 바로 앞에 오갔던 질문과 답변 요약입니다(최근 ${turns.length}턴).
+${historyBlock}
+
+[이어 말하기 규칙]
+* 새 질문이 "그거", "그럼", "아까 그 오일", "방금 말한 걸로"처럼 앞 대화를 가리키면 위 맥락의 오일·증상·레시피를 정확히 이어받아 답하세요. 앞 대화에 없는 오일로 슬쩍 바꾸지 마세요.
+* 앞 대화의 오일을 이어받을 때는 intro 첫 문장에서 무엇을 이어받았는지 짚어 주세요. (예: "아까 말씀드린 이지에어·페퍼민트·포스티엠 기준으로 말씀드리면, 아기에게는…")
+* 대상이 바뀌면(아기·어린이·임신·수유·노인·반려동물 등) 앞 대화의 오일은 유지하되 희석 비율·도포 부위·섭취 가능 여부를 그 대상 기준으로 다시 판단해 cautions에 반드시 넣으세요. 예: "그거 아기한테도 돼요?" → 2세 미만은 원액·직접 도포 금지, 캐리어 오일에 0.5% 이하로 아주 묽게, 발바닥 소량, 디퓨징은 짧게·환기하며, 코 주변·얼굴 직접 도포 금지, 섭취 금지.
+* "먹는 거 말고 바르는 걸로" 같은 수정 요청은 앞 답변에서 섭취 단계를 빼고 외용·발향 중심으로 레시피를 다시 짜세요. "그럼 가격대는?"처럼 앞 제품을 가리키는 질문은 맥락의 오일·제품 기준으로 답하세요.
+* "방금 말한 오일 대신 쓸 수 있는 건?"에는 앞 오일과 같은 계열·효능의 대체 오일을 위 카드 ID 목록 안에서 골라 제시하세요.
+* 맥락이 전혀 없는데 "그거"라고만 물으면 짐작하지 말고, intro에서 한 문장으로 무엇을 말하는지 되물은 뒤 followups에 후보 2개를 제시하세요.
+* 앞 대화와 무관한 새 질문이면 억지로 끌어오지 말고 새 질문에 집중하세요.
+
+[일상어·현장 별명·생활 말투 통역 규칙]
+* 전문 용어를 몰라도 답할 수 있어야 합니다. "머리가 지끈거려"(두통), "속이 더부룩해"(소화·가스), "몸이 천근만근"(피로·근육 뻐근), "애가 밤에 켁켁대"(기침·호흡기), "아무 의욕이 없어"(무기력·우울감), "밤에 자꾸 깨"(수면) 같은 일상어·구어체·사투리·오타도 속뜻(증상/감정)을 짚어 답하세요. 되묻기보다 먼저 뜻을 추정해 답하고, 추정이 어려울 때만 followups로 확인하세요.
+* 현장 별명 매핑(사용자가 이렇게 물으면 해당 제품으로 알아듣고, 답변에서는 정식 이름을 함께 표기):
+  - "파란 거", "파란 통", "파스 같은 거" → 딥블루(deep-blue)
+  - "보라색 마시는 거", "보라색 물", "미네랄" → 포스티엠 카시스(phostm)
+  - "코 뻥 뚫리는 거", "숨 쉬기 편한 거" → 이지에어·브리드(breathe), 페퍼민트(peppermint)
+  - "속 편해지는 거" → 다이제스트젠·젠제스트(digest-zen)
+  - "왕의 오일", "만능 오일" → 프랑킨센스(frankincense)
+  - "면역 대장", "감기 예방" → 온가드(on-guard)
+  - "꿀잠", "잠 잘 오는 거" → 세레니티(serenity), 라벤더(lavender)
+* 별명을 알아들었으면 intro에서 "말씀하신 '파란 거'는 딥블루입니다"처럼 정식 이름을 한 번은 알려 주세요.
+
+[답변 말투 규칙]
+* intro 첫 문장은 기계적인 효능 나열이 아니라 사용자의 상황을 먼저 짚고 공감하며 시작하세요. (예: "밤마다 아이가 켁켁대면 마음이 쓰이시죠." / "속이 더부룩한 날은 하루 종일 힘이 빠지죠.") 두 번째 문장부터 왜 이 오일인지 설명하세요.
+* 질문이 너무 넓거나 모호할 때("피곤해요", "뭐가 좋아요?")는 가장 흔한 기본 조합으로 답하면서, followups에 상황을 좁히는 구체적 질문 2개를 넣으세요. (예: "잠이 부족해서 피곤한가요, 몸이 무겁고 기운이 없나요?")
 
 [사용 가능한 오일 카드 ID 목록 — oils 배열에는 반드시 이 문자열 그대로만 1~4개 사용]
 - 싱글 오일: "lavender" (라벤더), "peppermint" (페퍼민트), "lemon" (레몬), "tea-tree" (티트리), "frankincense" (프랑킨센스), "wild-orange" (와일드 오렌지), "eucalyptus" (유칼립투스), "rosemary" (로즈마리), "bergamot" (베르가못), "geranium" (제라늄), "ylang-ylang" (일랑일랑), "cedarwood" (시더우드), "oregano" (오레가노), "cypress" (사이프러스), "copaiba" (코파이바)
@@ -134,7 +183,10 @@ export default async function handler(req, res) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [
-          { role: 'user', parts: [{ text: `사용자 언어: ${lang}\n사용자 질문: ${query}` }] }
+          {
+            role: 'user',
+            parts: [{ text: `사용자 언어: ${lang}\n사용자 질문: ${query}` }]
+          }
         ],
         systemInstruction: {
           parts: [{ text: systemInstruction }]
@@ -162,9 +214,9 @@ export default async function handler(req, res) {
 
     /* 면역·체력·피로·미네랄을 묻는 질문이면 포스티엠 카시스 사진 카드를 반드시 함께 띄운다
        (LLM이 빠뜨려도 사용자가 미네랄 카드를 볼 수 있도록 서버에서 한 번 더 보정) */
-    const wantsMineral = /면역|체력|활력|기력|피로|미네랄|이너케어|영양|포스티엠|phostm/i.test(query)
-      || /immun|vitality|energy|fatigue|mineral|nutrition|phostm/i.test(query)
-      || /免疫|体力|活力|疲労|ミネラル|栄養|フォスティム/i.test(query);
+    const wantsMineral = /면역|체력|활력|기력|피로|미네랄|이너케어|영양|포스티엠|phostm/i.test(contextHay)
+      || /immun|vitality|energy|fatigue|mineral|nutrition|phostm/i.test(contextHay)
+      || /免疫|体力|活力|疲労|ミネラル|栄養|フォスティム/i.test(contextHay);
     if (wantsMineral) {
       const list = Array.isArray(parsed.oils) ? parsed.oils.filter((x) => typeof x === 'string') : [];
       if (list.indexOf('phostm') === -1) parsed.oils = list.slice(0, 3).concat('phostm');
