@@ -37,7 +37,7 @@ export default async function handler(req, res) {
   const model = 'gemini-3.5-flash';
   /* 무료 한도(모델별 일일 한도)가 차면 앱 AI가 통째로 멈추므로, 한도·과부하·모델명 오류 때는
      같은 계열의 가벼운 모델로 한 번 더 시도한다(실패하면 프론트가 로컬 엔진으로 내려간다). */
-  const FALLBACK_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash'];
   const modelUrl = (m) => `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`;
 
   const systemInstruction = `당신은 도테라(dōTERRA) 에센셜 오일 전문 AI 상담사 '식물의 힘'입니다.
