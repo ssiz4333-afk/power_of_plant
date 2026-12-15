@@ -196,35 +196,51 @@ ${historyBlock}
         temperature: 0.7
       }
     });
-    const callGemini = (m) => fetch(modelUrl(m), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: requestBody
-    });
+    const callGemini = async (m) => {
+      /* Gemini가 응답을 미루면(한도 응답이 늦게 오는 경우 등) 프론트가 '생각 중'에서 멈춰 서게 되므로
+         모델당 20초를 한도로 끊고 다음 모델로 넘긴다. */
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);
+      try {
+        return await fetch(modelUrl(m), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: requestBody,
+          signal: ctrl.signal
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+    };
 
-    let geminiRes = await callGemini(model);
-    let lastStatus = geminiRes.status;
-    let lastErrText = '';
-    if (!geminiRes.ok) {
-      lastErrText = await geminiRes.text();
-      console.error('Gemini API error:', model, geminiRes.status, lastErrText);
-      const retriable = lastStatus === 404 || lastStatus === 429 || lastStatus >= 500;
+    const tryModel = async (m) => {
+      try {
+        const r = await callGemini(m);
+        if (r.ok) return { ok: true, res: r };
+        return { ok: false, status: r.status, text: await r.text() };
+      } catch (e) {
+        return { ok: false, status: 504, text: 'timeout or network: ' + (e.message || e) };
+      }
+    };
+
+    let attempt = await tryModel(model);
+    if (!attempt.ok) {
+      console.error('Gemini API error:', model, attempt.status, attempt.text);
+      const retriable = attempt.status === 404 || attempt.status === 429 || attempt.status >= 500;
       if (retriable) {
         for (const alt of FALLBACK_MODELS) {
-          geminiRes = await callGemini(alt);
-          if (geminiRes.ok) break;
-          lastStatus = geminiRes.status;
-          lastErrText = await geminiRes.text();
-          console.error('Gemini fallback error:', alt, lastStatus, lastErrText);
+          attempt = await tryModel(alt);
+          if (attempt.ok) break;
+          console.error('Gemini fallback error:', alt, attempt.status, attempt.text);
         }
       }
     }
 
-    if (!geminiRes.ok) {
-      return res.status(lastStatus).json({ error: 'Gemini API failed', details: lastErrText });
+    if (!attempt.ok) {
+      return res.status(attempt.status).json({ error: 'Gemini API failed', details: attempt.text });
     }
 
-    const data = await geminiRes.json();
+    const data = await attempt.res.json();
     const candidateText = data.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!candidateText) {
       return res.status(500).json({ error: 'Empty response from Gemini' });
