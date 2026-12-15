@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>식물의 힘 · 도테라 AI 아로마 상담</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="24가지 도테라 에센셜 오일을 한국어·English·日本語로 상담하는 프리미엄 아로마 웰니스 가이드">
+<meta name="description" content="31가지 도테라 에센셜 오일과 아로마터치 테크닉을 한국어·English·日本語로 상담하는 프리미엄 아로마 웰니스 가이드">
 <meta name="theme-color" content="#F7F6EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -529,6 +529,9 @@ a{color:inherit}
 .symcard.c-skin{--sic-bg:#F9EAEC;--sic-fg:#A45F69}
 .symcard.c-focus{--sic-bg:#EBF2E5;--sic-fg:#426B49}
 .symcard.c-emotion{--sic-bg:#F4EBF6;--sic-fg:#7A5286}
+.symcard.c-hormone{--sic-bg:#F9EAEC;--sic-fg:#A45F69}
+.symcard.c-pain{--sic-bg:#E9EFF7;--sic-fg:#44618C}
+.symcard.c-metabolism{--sic-bg:#F8EFDD;--sic-fg:#8A6B36}
 .symcard .stx{flex:1;min-width:0}
 .symcard .stx b{display:block;font-size:13.6px;font-weight:700;color:var(--ink);letter-spacing:-.015em;margin-bottom:2px}
 .symcard .stx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:10.8px;color:#7C857E;line-height:1.5;overflow:hidden}
@@ -547,8 +550,10 @@ a{color:inherit}
 .search svg{width:15px;height:15px;color:#A0A89F;flex:0 0 auto}
 .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;padding:10px 0;color:var(--ink)}
 .search input::placeholder{color:#AAB1A9;font-size:12.6px}
-.filters{display:inline-flex;margin:0 16px 12px;padding:3px;background:rgba(255,255,255,.6);border:1px solid var(--line2);border-radius:999px}
+.filters{display:flex;margin:0 16px 12px;padding:3px;background:rgba(255,255,255,.6);border:1px solid var(--line2);border-radius:999px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
 .filters button{
+  flex:0 0 auto;white-space:nowrap;
   border:0;background:transparent;color:#77816F;
   border-radius:999px;padding:6px 14px;font-size:11px;font-weight:700;cursor:pointer;
   transition:transform .2s var(--ease),background .22s,color .22s,box-shadow .22s;
@@ -900,6 +905,82 @@ a{color:inherit}
   .hero-bubble{max-width:126px}
   .hero-bubble b{font-size:10.4px}
 }
+/* ---------- aroma touch ---------- */
+.touch-hero{
+  position:relative;overflow:hidden;margin:0 16px 12px;padding:15px 16px 14px;border-radius:20px;
+  background:linear-gradient(165deg,#FFFDF6,#F5F1E1);
+  border:1px solid rgba(30,58,46,.07);
+  box-shadow:inset 0 1px 0 #fff,0 14px 28px -26px rgba(30,46,36,.9);
+}
+.touch-hero:before{content:"";position:absolute;right:-34px;top:-38px;width:128px;height:128px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,143,82,.18),rgba(180,143,82,0) 70%)}
+.touch-hero .th-mark{display:inline-flex;align-items:center;gap:6px;font-size:8.4px;font-weight:800;letter-spacing:.18em;
+  text-transform:uppercase;color:#9A8E70;margin-bottom:7px;position:relative}
+.touch-hero h3{position:relative;font-family:var(--display);font-size:16.5px;font-weight:400;color:var(--forest);margin:0 0 6px;line-height:1.4}
+.touch-hero p{position:relative;margin:0;font-size:11.7px;line-height:1.74;color:#586258;letter-spacing:-.004em}
+.touch-hero .th-src{margin-top:8px;font-size:9.8px;line-height:1.6;color:#8E968C}
+
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 14px}
+.benefit{
+  background:linear-gradient(170deg,#FFFEF9,#FBF9F0);border:1px solid rgba(30,58,46,.07);border-radius:15px;
+  padding:10px 11px 10px;box-shadow:inset 0 1px 0 #fff,0 6px 14px -14px rgba(30,58,46,.8);
+}
+.benefit .bi{width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:var(--bic-bg,#EFF3E7);color:var(--bic-fg,#3F5F4C);margin-bottom:7px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.benefit .bi svg{width:14px;height:14px}
+.benefit b{display:block;font-size:11.4px;font-weight:700;color:var(--ink);letter-spacing:-.012em;margin-bottom:3px;line-height:1.35}
+.benefit span{display:block;font-size:10px;line-height:1.55;color:#7C857E}
+
+.tsec{padding:0 16px}
+.tsec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 9px}
+.tsec-head h3{font-family:var(--display);font-size:18px;font-weight:400;color:var(--forest);margin:0}
+.tsec-head span{font-size:8.8px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#A79E86}
+
+.stepcard{
+  margin-bottom:9px;padding:11px 12px 4px;border-radius:18px;
+  background:linear-gradient(170deg,#FFFEFA,#FCFAF2);border:1px solid rgba(30,58,46,.07);
+  box-shadow:inset 0 1px 0 #fff,0 8px 18px -18px rgba(30,58,46,.85);
+}
+.stepcard .sh{display:flex;align-items:center;gap:9px;padding-bottom:6px}
+.stepcard .sn{flex:0 0 auto;width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10.6px;font-weight:800;color:#F6EFDD;background:linear-gradient(150deg,#4F7A5F,#2C5140);
+  box-shadow:0 3px 7px -5px rgba(30,58,46,.95)}
+.stepcard .st{flex:1;min-width:0}
+.stepcard .st b{display:block;font-size:12.6px;font-weight:700;color:var(--ink);letter-spacing:-.015em;line-height:1.3}
+.stepcard .st span{display:block;font-size:8.6px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#9AA294;margin-top:2px}
+.oirow{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  border:0;background:none;padding:8px 2px;border-top:1px dashed rgba(30,58,46,.1);
+  transition:background .18s,transform .18s;
+}
+.oirow:active{transform:scale(.995);background:rgba(30,58,46,.025)}
+.oirow .oidot{flex:0 0 auto;position:relative;width:30px;height:33px;border-radius:9px;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(30,58,46,.04);overflow:hidden}
+.oirow .oidot img{height:31px;width:auto;display:block;filter:drop-shadow(0 2px 3px rgba(20,34,26,.22))}
+.oirow .oidot .mono{display:none;align-items:center;justify-content:center;width:100%;height:100%;font-size:12px;font-weight:700;color:#5F6F62}
+.oirow .oidot.noimg{background:linear-gradient(150deg,#EEF2E6,#DEE6D4)}
+.oirow .oidot.noimg img{display:none}
+.oirow .oidot.noimg .mono{display:flex}
+.oirow .oitx{flex:1;min-width:0}
+.oirow .oitx b{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.oirow .oitx b i{font-style:normal;font-size:8.8px;font-weight:800;letter-spacing:.03em;color:#A2874A;
+  background:rgba(180,143,82,.1);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.oirow .oitx span{display:block;margin-top:2px;font-size:10.3px;line-height:1.5;color:#77817A}
+.oirow .oiarr{flex:0 0 auto;color:#C8D0C7;width:13px;height:13px;display:flex;align-items:center}
+.oirow .oiarr svg{width:11px;height:11px}
+.oil-foot{margin:0;padding:8px 2px 0;font-size:9.6px;line-height:1.55;color:#98A096}
+
+.motionlist{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0 0 14px;list-style:none}
+.motionlist li{display:inline-flex;align-items:center;gap:5px;font-size:10.2px;font-weight:600;color:#4F5A52;
+  background:rgba(255,255,255,.8);border:1px solid rgba(30,58,46,.08);border-radius:999px;padding:5px 10px 5px 5px;
+  box-shadow:inset 0 1px 0 #fff}
+.motionlist li b{width:15px;height:15px;border-radius:50%;background:rgba(62,107,82,.11);color:#3F6B52;
+  font-size:8.4px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+
+/* ---------- targeted routines ---------- */
+.tgt-sub{display:block;font-size:9.6px;line-height:1.5;color:#8C958C;margin-top:3px}
+
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{
     animation-duration:.001s!important;animation-delay:0s!important;
@@ -951,6 +1032,7 @@ a{color:inherit}
       <stop offset="0" stop-color="#EBD3A2" stop-opacity="0.62"/><stop offset="0.55" stop-color="#E7D2A5" stop-opacity="0.22"/><stop offset="1" stop-color="#E7D2A5" stop-opacity="0"/>
     </radialGradient>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.3 13.1V6.6a1.45 1.45 0 0 1 2.9 0v4.9M11.2 11.5V5.1a1.45 1.45 0 0 1 2.9 0v6.4M14.1 11.5V7.2a1.45 1.45 0 0 1 2.9 0v4.3M17 12.6V9.9a1.45 1.45 0 0 1 2.9 0v4.8c0 3.6-2.7 6.4-6.3 6.4-2.6 0-4.6-1.4-5.8-3.5l-2.3-4a1.5 1.5 0 0 1 2.6-1.5l1.7 2.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
@@ -961,11 +1043,12 @@ a{color:inherit}
       <span>Power of Plants Atelier</span>
     </div>
     <h2>매일의 컨디션을<br><em>향</em>으로 돌보다</h2>
-    <p>24가지 도테라 에센셜 오일 가운데 지금의 몸과 마음에 맞는 조합과 레시피를 한 장의 카드로 건네 드립니다.</p>
+    <p>31가지 도테라 에센셜 오일 가운데 지금의 몸과 마음에 맞는 조합과 레시피를 한 장의 카드로 건네 드립니다.</p>
     <ul class="sb-list">
       <li><span class="n">1</span><div><b>증상에서 시작하는 상담</b>수면·두통·소화·호흡기 등 8가지 카테고리</div></li>
-      <li><span class="n">2</span><div><b>3개국어 그대로</b>한국어 · English · 日本語 자동 인식</div></li>
-      <li><span class="n">3</span><div><b>안전이 먼저</b>희석 비율과 주의사항을 답변마다 함께</div></li>
+      <li><span class="n">2</span><div><b>아로마터치 &amp; 이모셔널</b>4단계 8오일 테크닉과 감정 오일 6종</div></li>
+      <li><span class="n">3</span><div><b>3개국어 그대로</b>한국어 · English · 日本語 자동 인식</div></li>
+      <li><span class="n">4</span><div><b>안전이 먼저</b>희석 비율과 주의사항을 답변마다 함께</div></li>
     </ul>
     <div class="sb-foot"><span class="sh"></span>Wellness guide, not medical advice</div>
   </aside>
@@ -1012,13 +1095,43 @@ a{color:inherit}
             <p data-i18n="sym.sub"></p>
           </div>
           <div class="symlist" id="symlist"></div>
+          <div class="sec-head" style="padding-top:20px">
+            <div class="kicker" data-i18n="sym.targetKicker">TARGETED ROUTINES · 5</div>
+            <h2 data-i18n="sym.targetH1">타깃 솔루션 루틴</h2>
+            <p data-i18n="sym.targetSub"></p>
+          </div>
+          <div class="symlist" id="targetlist" style="padding-bottom:6px"></div>
           <p class="empty" style="padding-top:14px" data-i18n="sym.foot"></p>
+        </section>
+
+        <!-- ============ AROMATOUCH ============ -->
+        <section class="view" id="view-touch">
+          <div class="sec-head">
+            <div class="kicker" data-i18n="touch.kicker">AROMATOUCH TECHNIQUE · 4 STEPS</div>
+            <h2 data-i18n="touch.h1">아로마터치</h2>
+            <p data-i18n="touch.sub"></p>
+          </div>
+          <div class="touch-hero" id="touchHero"></div>
+          <div class="benefits" id="touchBenefits"></div>
+          <div class="tsec">
+            <div class="tsec-head"><h3 data-i18n="touch.stepTitle">4단계 · 8가지 오일</h3><span data-i18n="touch.stepNote">STEP 1–4</span></div>
+            <div id="touchSteps"></div>
+            <p class="oil-foot" data-i18n="touch.oilHint"></p>
+          </div>
+          <div class="tsec" style="padding-top:14px">
+            <div class="tsec-head"><h3 data-i18n="touch.motionTitle">손동작 흐름</h3><span data-i18n="touch.motionNote">8 MOVES</span></div>
+            <ul class="motionlist" id="touchMotions"></ul>
+          </div>
+          <div class="tsec" style="padding-bottom:20px">
+            <button type="button" class="btn-primary" id="touchAsk" data-act="ask"><svg><use href="#i-chat"></use></svg><span data-i18n="touch.cta">아로마터치 순서 물어보기</span></button>
+            <p class="empty" style="padding-top:12px" data-i18n="touch.note"></p>
+          </div>
         </section>
 
         <!-- ============ LIBRARY ============ -->
         <section class="view" id="view-lib">
           <div class="sec-head">
-            <div class="kicker" data-i18n="lib.kicker">BOTANICALS · 24</div>
+            <div class="kicker" data-i18n="lib.kicker">BOTANICALS · 31</div>
             <h2 data-i18n="lib.h1">식물 도감</h2>
             <p data-i18n="lib.sub"></p>
           </div>
@@ -1032,6 +1145,8 @@ a{color:inherit}
             <button type="button" data-f="all" class="on" data-i18n="lib.all">전체</button>
             <button type="button" data-f="single" data-i18n="lib.single">싱글</button>
             <button type="button" data-f="blend" data-i18n="lib.blend">블렌드</button>
+            <button type="button" data-f="nrx" data-i18n="lib.nrx">Nature's Rx 12</button>
+            <button type="button" data-f="emo" data-i18n="lib.emo">이모셔널 6</button>
           </div>
           <div class="grid" id="libgrid"></div>
           <p class="empty" id="libempty" hidden data-i18n="lib.empty"></p>
@@ -1055,15 +1170,19 @@ a{color:inherit}
       <nav class="tabbar">
         <button type="button" class="tab on" data-view="chat">
           <span class="tabic"><svg><use href="#i-chat"></use></svg></span>
-          <span data-i18n="nav.chat">AI 상담</span>
+          <span data-i18n="nav.chat">홈</span>
         </button>
         <button type="button" class="tab" data-view="sym">
           <span class="tabic"><svg><use href="#i-drop"></use></svg></span>
-          <span data-i18n="nav.sym">증상 가이드</span>
+          <span data-i18n="nav.sym">가이드</span>
+        </button>
+        <button type="button" class="tab" data-view="touch">
+          <span class="tabic"><svg><use href="#i-hand"></use></svg></span>
+          <span data-i18n="nav.touch">아로마터치</span>
         </button>
         <button type="button" class="tab" data-view="lib">
           <span class="tabic"><svg><use href="#i-book"></use></svg></span>
-          <span data-i18n="nav.lib">식물 도감</span>
+          <span data-i18n="nav.lib">도감</span>
         </button>
       </nav>
 
@@ -1104,7 +1223,7 @@ var CONFIG = {
   apiBase: '/api/chat',
 
   freePerDay: 5,
-  version: '2.0.0-trial'
+  version: '2.1.0-trial'
 };
 
 var I18N = {
@@ -1113,9 +1232,10 @@ var I18N = {
     'app.tag': '도테라 에센셜 오일 웰니스 가이드',
     'app.trial': '체험판',
     'app.pro': '멤버십',
-    'nav.chat': 'AI 상담',
-    'nav.sym': '증상 가이드',
-    'nav.lib': '식물 도감',
+    'nav.chat': '홈',
+    'nav.sym': '가이드',
+    'nav.touch': '아로마터치',
+    'nav.lib': '도감',
     'quota.today': '오늘 남은 무료',
     'chat.eyebrow': 'Aroma Consultation',
     'chat.h1': '오늘, 어떤 <em>향</em>이<br>필요하세요?',
@@ -1124,12 +1244,12 @@ var I18N = {
     'hero.evening': '좋은 저녁이에요',
     'hero.night': '편안한 밤이에요',
     'hero.bubbleSub': '오늘의 향을 함께 찾아볼까요?',
-    'hero.meta.oils': '24종 오일',
+    'hero.meta.oils': '31종 오일',
     'hero.meta.sym': '8가지 고민',
     'hero.meta.langs': '3개국어',
     'chip.scentSub': '시간·계절 큐레이션',
     'scent.tiny': "TODAY'S SCENT",
-    'chat.sub': '증상이나 기분을 편하게 적어 주세요. 24가지 도테라 오일 가운데 지금 필요한 조합과 레시피를 골라 드립니다.',
+    'chat.sub': '증상이나 기분을 편하게 적어 주세요. 31가지 도테라 오일 가운데 지금 필요한 조합과 레시피를 골라 드립니다.',
     'chat.today': '오늘 · Aroma Consultation',
     'chat.chipsLabel': '자주 찾는 고민',
     'intro.q.sleep': '잠이 잘 안 와요',
@@ -1157,20 +1277,44 @@ var I18N = {
     'sym.kicker': 'SYMPTOM GUIDE · 8',
     'sym.h1': '증상별 가이드',
     'sym.sub': '카테고리를 고르면 추천 오일 조합과 블렌딩 레시피를 바로 보여 드립니다. 생활 속 향 습관으로 활용해 보세요.',
+    'sym.targetKicker': 'TARGETED ROUTINES · 5',
+    'sym.targetH1': '타깃 솔루션 루틴',
+    'sym.targetSub': '수면·호흡·호르몬·통증·대사 — 생활 고민별로 한국에서 판매하는 오일만 골라 아침저녁 루틴으로 묶었습니다.',
+    'tgt.routine': '루틴',
+    'tgt.why': '왜 이 오일인가요',
+    'tgt.dose': '사용량 · 희석',
+    'tgt.ask': '이 루틴으로 상담하기',
+    'touch.kicker': 'AROMATOUCH TECHNIQUE · 4 STEPS',
+    'touch.h1': '아로마터치',
+    'touch.sub': '닥터 데이비드 힐이 정리한 아로마터치 테크닉® — 4단계 8가지 오일과 느린 손길로 몸의 균형을 되찾는 30분 테크닉입니다.',
+    'touch.heroMark': 'ABOUT THE TECHNIQUE',
+    'touch.heroH': '닥터 데이비드 힐의 아로마터치 테크닉®',
+    'touch.heroP': '아로마터치 테크닉은 도테라를 세운 데이비드 힐 박사가 정리한 표준화된 터치 순서입니다. 8가지 오일을 등 척추를 따라 단계별로 올리고, 정해진 손동작으로 30분 동안 천천히 쓸어 주며 자율신경의 균형과 깊은 이완을 돕습니다. 향과 손길이 함께 작용해 몸이 스스로 리듬을 되찾도록 설계된 홈케어 루틴입니다.',
+    'touch.heroSrc': '※ 마사지테라피스트나 의료 행위가 아닌 웰니스 홈케어로 소개합니다. 임신 중이거나 질환·복용 약이 있으면 전문가와 상의하세요.',
+    'touch.stepTitle': '4단계 · 8가지 오일',
+    'touch.stepNote': 'STEP 1–4',
+    'touch.oilHint': '오일 이름을 누르면 효능·사용법·주의사항을 볼 수 있습니다.',
+    'touch.motionTitle': '손동작 흐름',
+    'touch.motionNote': '8 MOVES',
+    'touch.cta': '아로마터치 순서 물어보기',
+    'touch.ask': '아로마터치 테크닉 4단계 순서와 오일별 손동작을 알려줘',
+    'touch.note': '아로마터치 테크닉®은 도테라의 등록상표입니다. 이 화면은 개인 학습용 정리이며 공식 교육 자료가 아닙니다.',
     'sym.foot': '증상이 계속되거나 심해지면 의료기관에서 진료를 받으세요. 향은 그 곁을 돕는 작은 습관입니다.',
     'sym.blend': '추천 블렌딩',
     'sym.dose': '희석 · 사용량',
     'sym.ask': '이 증상으로 AI에게 묻기',
     'sym.oils': '어울리는 오일',
-    'lib.kicker': 'BOTANICALS · 24',
+    'lib.kicker': 'BOTANICALS · 31',
     'lib.h1': '식물 도감',
-    'lib.sub': '도테라 코리아 기준 대표 오일 24종. 이름으로 찾고, 싱글과 블렌드를 나눠 볼 수 있습니다.',
+    'lib.sub': '도테라 코리아 기준 대표 오일 31종. Nature’s Rx 12와 이모셔널 아로마테라피 6종까지 담았습니다. 이름으로 찾거나 묶음별로 나눠 보세요.',
     'lib.search': '오일 이름 검색',
     'lib.all': '전체',
     'lib.single': '싱글',
     'lib.blend': '블렌드',
+    'lib.nrx': 'Nature’s Rx 12',
+    'lib.emo': '이모셔널 6',
     'lib.empty': '검색 결과가 없습니다. 다른 이름으로 찾아보세요.',
-    'lib.count': '24종 수록',
+    'lib.count': '31종 수록',
     'oil.eff': '핵심 효능',
     'oil.how': '이렇게 사용해요',
     'oil.recipe': '추천 레시피',
@@ -1189,7 +1333,7 @@ var I18N = {
     'up.plus': '플러스',
     'up.pro': '프로',
     'up.perMonth': '/월',
-    'up.freeDesc': ['하루 5회 상담', '식물 도감 24종', '3개국어 이용'],
+    'up.freeDesc': ['하루 5회 상담', '식물 도감 31종', '3개국어 이용'],
     'up.plusDesc': ['하루 30회 상담', '상담 기록 저장', '나만의 블렌딩 노트'],
     'up.proDesc': ['무제한 상담', '계절·신규 오일 가이드 우선 공개', '1:1 맞춤 상담 우선 연결', '가족 계정 2개'],
     'up.now': '현재 이용 중',
@@ -1217,9 +1361,10 @@ var I18N = {
     'app.tag': 'dōTERRA essential oil guide',
     'app.trial': 'Trial',
     'app.pro': 'Membership',
-    'nav.chat': 'Consult',
-    'nav.sym': 'Symptoms',
-    'nav.lib': 'Botanicals',
+    'nav.chat': 'Home',
+    'nav.sym': 'Guide',
+    'nav.touch': 'AromaTouch',
+    'nav.lib': 'Library',
     'quota.today': 'Free today',
     'chat.eyebrow': 'Aroma Consultation',
     'chat.h1': 'Which <em>scent</em> does<br>today need?',
@@ -1228,12 +1373,12 @@ var I18N = {
     'hero.evening': 'Good evening',
     'hero.night': 'A quiet night',
     'hero.bubbleSub': 'Shall we find today’s scent?',
-    'hero.meta.oils': '24 oils',
+    'hero.meta.oils': '31 oils',
     'hero.meta.sym': '8 concerns',
     'hero.meta.langs': '3 languages',
     'chip.scentSub': 'Curated daily',
     'scent.tiny': "TODAY'S SCENT",
-    'chat.sub': 'Tell me how you feel in one line. I will pick the blend and the recipe you need from 24 dōTERRA oils.',
+    'chat.sub': 'Tell me how you feel in one line. I will pick the blend and the recipe you need from 31 dōTERRA oils.',
     'chat.today': 'Today · Aroma Consultation',
     'chat.chipsLabel': 'Popular concerns',
     'intro.q.sleep': 'I can’t sleep',
@@ -1260,19 +1405,43 @@ var I18N = {
     'ans.ai': 'AI-generated answer',
     'sym.h1': 'By symptom',
     'sym.sub': 'Pick a category to see a recommended blend and a recipe you can use at home.',
+    'sym.targetKicker': 'TARGETED ROUTINES · 5',
+    'sym.targetH1': 'Targeted routines',
+    'sym.targetSub': 'Sleep, breathing, hormones, discomfort and metabolism — each routine uses only oils sold in Korea, arranged as a morning and evening habit.',
+    'tgt.routine': 'Routine',
+    'tgt.why': 'Why these oils',
+    'tgt.dose': 'Amount · dilution',
+    'tgt.ask': 'Ask about this routine',
+    'touch.kicker': 'AROMATOUCH TECHNIQUE · 4 STEPS',
+    'touch.h1': 'AromaTouch',
+    'touch.sub': 'The AromaTouch Technique® as taught by Dr. David Hill — eight oils, four steps and slow, deliberate touch for a thirty-minute reset.',
+    'touch.heroMark': 'ABOUT THE TECHNIQUE',
+    'touch.heroH': 'Dr. David Hill’s AromaTouch Technique®',
+    'touch.heroP': 'The AromaTouch Technique is a standardised sequence of touch organised by Dr. David Hill, co-founder of dōTERRA. Eight oils are applied to the back along the spine, step by step, followed by set hand movements that sweep slowly for thirty minutes to support autonomic balance and deep relaxation. Scent and touch work together so the body can find its own rhythm again.',
+    'touch.heroSrc': 'A wellness home-care routine, not massage therapy or medical treatment. If you are pregnant or have a health condition, ask a professional first.',
+    'touch.stepTitle': 'Four steps · eight oils',
+    'touch.stepNote': 'STEP 1–4',
+    'touch.oilHint': 'Tap an oil to see what it does, how to use it and its cautions.',
+    'touch.motionTitle': 'The eight hand movements',
+    'touch.motionNote': '8 MOVES',
+    'touch.cta': 'Ask for the AromaTouch order',
+    'touch.ask': 'Walk me through the four AromaTouch steps and the hand movement for each oil',
+    'touch.note': 'AromaTouch Technique® is a registered trademark of dōTERRA. This screen is a personal study summary, not official training material.',
     'sym.foot': 'If a symptom continues or worsens, please see a medical professional. Scent is a small habit that supports you alongside care.',
     'sym.blend': 'Suggested blend',
     'sym.dose': 'Dilution · Amount',
     'sym.ask': 'Ask the AI about this',
     'sym.oils': 'Oils that help',
     'lib.h1': 'Botanicals',
-    'lib.sub': '24 representative dōTERRA oils. Search by name, or browse singles and blends.',
+    'lib.sub': '31 representative dōTERRA oils, including the Nature’s Rx 12 and the six Emotional Aromatherapy blends. Search by name or browse by group.',
     'lib.search': 'Search oils',
     'lib.all': 'All',
     'lib.single': 'Singles',
     'lib.blend': 'Blends',
+    'lib.nrx': 'Nature’s Rx 12',
+    'lib.emo': 'Emotional 6',
     'lib.empty': 'No oils found. Try another name.',
-    'lib.count': '24 oils',
+    'lib.count': '31 oils',
     'oil.eff': 'What it is known for',
     'oil.how': 'How to use',
     'oil.recipe': 'Recipe',
@@ -1291,7 +1460,7 @@ var I18N = {
     'up.plus': 'Plus',
     'up.pro': 'Pro',
     'up.perMonth': '/mo',
-    'up.freeDesc': ['5 consultations a day', '24 botanicals', 'All three languages'],
+    'up.freeDesc': ['5 consultations a day', '31 botanicals', 'All three languages'],
     'up.plusDesc': ['30 consultations a day', 'Saved consultation history', 'Personal blending notes'],
     'up.proDesc': ['Unlimited consultations', 'Early access to seasonal guides', 'Priority 1:1 consultation', 'Two family seats'],
     'up.now': 'Current plan',
@@ -1319,9 +1488,10 @@ var I18N = {
     'app.tag': 'ドテラ エッセンシャルオイル ガイド',
     'app.trial': '体験版',
     'app.pro': 'メンバーシップ',
-    'nav.chat': 'AI相談',
-    'nav.sym': '症状ガイド',
-    'nav.lib': '植物図鑑',
+    'nav.chat': 'ホーム',
+    'nav.sym': 'ガイド',
+    'nav.touch': 'アロマタッチ',
+    'nav.lib': '図鑑',
     'quota.today': '本日の無料',
     'chat.eyebrow': 'Aroma Consultation',
     'chat.h1': '今日は、どんな<em>香り</em>が<br>必要ですか。',
@@ -1330,12 +1500,12 @@ var I18N = {
     'hero.evening': 'こんばんは',
     'hero.night': '穏やかな夜に',
     'hero.bubbleSub': '今日の香りを一緒に探しましょう。',
-    'hero.meta.oils': '24種オイル',
+    'hero.meta.oils': '31種オイル',
     'hero.meta.sym': '8つの悩み',
     'hero.meta.langs': '3言語',
     'chip.scentSub': '時間・季節のキュレーション',
     'scent.tiny': "TODAY'S SCENT",
-    'chat.sub': '症状や気分をそのまま書いてください。24種類のドテラオイルから、今必要な組み合わせとレシピをお選びします。',
+    'chat.sub': '症状や気分をそのまま書いてください。31種類のドテラオイルから、今必要な組み合わせとレシピをお選びします。',
     'chat.today': '今日 · アロマ相談',
     'chat.chipsLabel': 'よくあるお悩み',
     'intro.q.sleep': '眠れない',
@@ -1362,19 +1532,43 @@ var I18N = {
     'ans.ai': 'AI生成の回答',
     'sym.h1': '症状別ガイド',
     'sym.sub': 'カテゴリーを選ぶと、おすすめのオイルの組み合わせとブレンドレシピが表示されます。',
+    'sym.targetKicker': 'TARGETED ROUTINES · 5',
+    'sym.targetH1': 'ターゲットルーティン',
+    'sym.targetSub': '睡眠・呼吸・ホルモン・痛み・代謝——悩みごとに、韓国で販売されているオイルだけを選んで朝夕のルーティンにまとめました。',
+    'tgt.routine': 'ルーティン',
+    'tgt.why': 'このオイルを使う理由',
+    'tgt.dose': '使用量・希釈',
+    'tgt.ask': 'このルーティンで相談する',
+    'touch.kicker': 'AROMATOUCH TECHNIQUE · 4 STEPS',
+    'touch.h1': 'アロマタッチ',
+    'touch.sub': 'デイビッド・ヒル博士がまとめたアロマタッチテクニック®——4ステップ・8つのオイルとゆっくりした手の動きで、体のバランスを整える30分のテクニックです。',
+    'touch.heroMark': 'ABOUT THE TECHNIQUE',
+    'touch.heroH': 'デイビッド・ヒル博士のアロマタッチテクニック®',
+    'touch.heroP': 'アロマタッチテクニックは、ドテラを創業したデイビッド・ヒル博士がまとめた標準化されたタッチの順序です。8つのオイルを背骨に沿って段階的にのせ、決まった手の動きで30分かけてゆっくりさすり、自律神経のバランスと深いリラックスを支えます。香りと手のぬくもりが一緒に働き、体が自らリズムを取り戻すように設計されたホームケアルーティンです。',
+    'touch.heroSrc': '※マッサージセラピーや医療行為ではなく、ウェルネスのホームケアとして紹介しています。妊娠中、疾患や服薬がある場合は専門家にご相談ください。',
+    'touch.stepTitle': '4ステップ・8つのオイル',
+    'touch.stepNote': 'STEP 1–4',
+    'touch.oilHint': 'オイル名を押すと、はたらき・使い方・注意事項が見られます。',
+    'touch.motionTitle': '手の動きの流れ',
+    'touch.motionNote': '8 MOVES',
+    'touch.cta': 'アロマタッチの順序を聞く',
+    'touch.ask': 'アロマタッチテクニックの4ステップ順序と、オイルごとの手の動きを教えて',
+    'touch.note': 'アロマタッチテクニック®はドテラの登録商標です。この画面は個人学習用のまとめであり、公式の教材ではありません。',
     'sym.foot': '症状が続く、または悪化する場合は医療機関を受診してください。香りはその傍らで寄り添う小さな習慣です。',
     'sym.blend': 'おすすめブレンド',
     'sym.dose': '希釈・使用量',
     'sym.ask': 'この症状についてAIに聞く',
     'sym.oils': '合うオイル',
     'lib.h1': '植物図鑑',
-    'lib.sub': 'ドテラコリア基準の代表オイル24種。名前で検索し、シングルとブレンドで絞り込めます。',
+    'lib.sub': 'ドテラコリア基準の代表オイル31種。Nature’s Rx 12とエモーショナルアロマセラピー6種も収録。名前で検索、グループで絞り込みができます。',
     'lib.search': 'オイル名で検索',
     'lib.all': 'すべて',
     'lib.single': 'シングル',
     'lib.blend': 'ブレンド',
+    'lib.nrx': 'Nature’s Rx 12',
+    'lib.emo': 'エモーショナル6',
     'lib.empty': '該当するオイルがありません。別の名前でお試しください。',
-    'lib.count': '24種収録',
+    'lib.count': '31種収録',
     'oil.eff': '主なはたらき',
     'oil.how': '使い方',
     'oil.recipe': 'おすすめレシピ',
@@ -1393,7 +1587,7 @@ var I18N = {
     'up.plus': 'プラス',
     'up.pro': 'プロ',
     'up.perMonth': '/月',
-    'up.freeDesc': ['1日5回の相談', '植物図鑑24種', '3言語すべて'],
+    'up.freeDesc': ['1日5回の相談', '植物図鑑31種', '3言語すべて'],
     'up.plusDesc': ['1日30回の相談', '相談履歴の保存', 'マイブレンドノート'],
     'up.proDesc': ['相談無制限', '季節・新オイルガイドの先行公開', '1:1相談の優先接続', '家族アカウント2つ'],
     'up.now': '利用中',
@@ -1419,7 +1613,7 @@ var I18N = {
 };
 
 /* =========================================================================
-   3. OILS — 도테라 코리아 기준 대표 오일 24종 (싱글 14 + 블렌드 10)
+   3. OILS — 도테라 코리아 판매 오일 31종 (싱글 15 + 블렌드 16 · Nature's Rx 12 · 이모셔널 6 포함)
    type: 'single' | 'blend'   uses: A(발향) T(도포) I(섭취)
    ========================================================================= */
 var OILS = [
@@ -1872,6 +2066,38 @@ var OILS = [
     pairs: ['geranium', 'lemon', 'rosemary']
   },
   {
+    id: 'copaiba', type: 'single', tone: ['#C9A87B', '#8A6A3E'],
+    name: { ko: '코파이바', en: 'Copaiba', ja: 'コパイバ' },
+    latin: 'Copaifera reticulata',
+    eff: {
+      ko: '따뜻한 수지 향으로 뻐근한 몸과 마음을 부드럽게 풀어 줍니다. 프랑킨센스와 함께 쓰면 향이 더 깊어지고, 국소 케어의 기본 오일로 즐겨 씁니다.',
+      en: 'A warm resinous oil that softens tight, tired places in body and mind. Paired with frankincense it deepens beautifully, and it is a favourite for local care.',
+      ja: '温かい樹脂の香りで、こわばった体と心をやさしくほぐします。フランキンセンスと合わせると香りが深まり、局所ケアの定番オイルとして使われます。'
+    },
+    kw: {
+      ko: ['통증', '관절', '근육', '뻐근', '부기', '염증', '진정', '피부', '코파이바', '수지'],
+      en: ['discomfort', 'joint', 'muscle', 'sore', 'swelling', 'inflammation', 'soothe', 'skin', 'copaiba', 'resin'],
+      ja: ['痛み', '関節', '筋肉', 'こり', 'むくみ', '炎症', '鎮静', '肌', 'コパイバ', '樹脂']
+    },
+    uses: ['A', 'T', 'I'],
+    how: {
+      ko: ['캐리어 오일에 2~3%로 희석해 뻐근한 부위에', '디퓨저 2~3방울로 따뜻한 분위기를'],
+      en: ['Diluted to 2-3% in carrier oil on tight areas', '2-3 drops in the diffuser for a warm atmosphere'],
+      ja: ['キャリアオイルで2〜3%に希釈してこわばった部位に', 'ディフューザーに2〜3滴で温かい空気に']
+    },
+    recipe: {
+      ko: { t: '조인트 컴포트 블렌드', s: ['코파이바 3방울 + 딥블루 2방울 + 캐리어 오일 10mL', '무릎·어깨 등 뻐근한 부위에 하루 2회 부드럽게'] },
+      en: { t: 'Joint Comfort Blend', s: ['3 drops copaiba + 2 drops Deep Blue + 10mL carrier oil', 'Gently on knees and shoulders, twice a day'] },
+      ja: { t: 'ジョイント コンフォート ブレンド', s: ['コパイバ3滴＋ディープブルー2滴＋キャリアオイル10mL', '膝や肩などこわばった部位に1日2回やさしく'] }
+    },
+    cautions: {
+      ko: ['민감한 피부는 반드시 희석해 사용하세요', '임신 중에는 사용 전 전문가와 상의하세요'],
+      en: ['Always dilute for sensitive skin', 'Consult a professional before use during pregnancy'],
+      ja: ['敏感な肌は必ず希釈して使用してください', '妊娠中は使用前に専門家へご相談ください']
+    },
+    pairs: ['deep-blue', 'frankincense', 'lavender']
+  },
+  {
     id: 'on-guard', type: 'blend', tone: ['#E2C3A0', '#AE7046'],
     name: { ko: '온가드', en: 'On Guard', ja: 'オンガード' },
     latin: 'Protective Blend',
@@ -2190,11 +2416,216 @@ var OILS = [
       ja: ['目の周りや粘膜には使用しないでください', '6歳以下の子どもには使用しないでください']
     },
     pairs: ['peppermint', 'deep-blue', 'lavender']
+  },
+  /* ---------- 이모셔널 아로마테라피 6종 (Emotional Aromatherapy) ---------- */
+  {
+    id: 'motivate', type: 'blend', tone: ['#F1C88A', '#C08535'],
+    name: { ko: '모티베이트', en: 'Motivate', ja: 'モチベート' },
+    latin: 'Encouraging Blend',
+    eff: {
+      ko: '페퍼민트·클레멘타인·바질 계열의 밝은 향으로 무기력한 마음에 ‘해보자’는 용기를 더합니다. 미루던 일을 시작하는 아침에 어울립니다.',
+      en: 'Bright mint, clementine and basil give a tired mind the courage to begin again — a morning blend for the task you keep postponing.',
+      ja: 'ペパーミント・クレメンタイン・バジルの明るい香りで、やる気が出ない心に「やってみよう」の勇気を添えます。先延ばしにしていた朝に。'
+    },
+    kw: {
+      ko: ['의욕', '동기', '용기', '무기력', '시작', '미루', '아침', '모티베이트'],
+      en: ['motivation', 'courage', 'energy', 'stuck', 'start', 'procrastinate', 'morning', 'motivate'],
+      ja: ['やる気', '動機', '勇気', '無気力', '始める', '先延ばし', '朝', 'モチベート']
+    },
+    uses: ['A', 'T'],
+    how: {
+      ko: ['손바닥에 1방울을 묻혀 3회 깊게 호흡', '목 뒤·손목에 희석해 도포'],
+      en: ['One drop on the palms, three deep breaths', 'Diluted on the nape and wrists'],
+      ja: ['手のひらに1滴、3回深く呼吸', '首の後ろと手首に希釈して塗布']
+    },
+    recipe: {
+      ko: { t: '모닝 스타트 루틴', s: ['모티베이트 2방울 + 와일드 오렌지 1방울', '일어나자마자 손바닥에 펴 바르고 3회 호흡'] },
+      en: { t: 'Morning Start', s: ['2 drops Motivate + 1 drop wild orange', 'Spread on the palms as you wake, then three breaths'] },
+      ja: { t: 'モーニング スタート', s: ['モチベート2滴＋ワイルドオレンジ1滴', '起きたら手のひらに広げ、3回呼吸'] }
+    },
+    cautions: {
+      ko: ['반드시 희석해 사용하세요', '임신 중·6세 이하 어린이에게는 사용하지 마세요'],
+      en: ['Always dilute', 'Avoid during pregnancy and with children under six'],
+      ja: ['必ず希釈して使用', '妊娠中・6歳以下には使用しないでください']
+    },
+    pairs: ['wild-orange', 'peppermint', 'passion']
+  },
+  {
+    id: 'cheer', type: 'blend', tone: ['#F7CE86', '#DE9A4C'],
+    name: { ko: '치어', en: 'Cheer', ja: 'チアー' },
+    latin: 'Uplifting Blend',
+    eff: {
+      ko: '시트러스와 스파이스의 밝은 향으로 기분의 온도를 올립니다. 웃음이 필요한 날, 밋밋한 오후에 어울립니다.',
+      en: 'Citrus and spice lift the temperature of a mood — for days that need a laugh and afternoons that feel flat.',
+      ja: 'シトラスとスパイスの明るい香りで気分の温度を上げます。笑顔が必要な日、単調な午後に。'
+    },
+    kw: {
+      ko: ['기분', '활력', '우울', '기쁨', '웃음', '에너지', '환기', '치어'],
+      en: ['mood', 'uplift', 'low', 'joy', 'laugh', 'energy', 'refresh', 'cheer'],
+      ja: ['気分', '活力', '落ち込み', '喜び', '笑顔', '元気', '換気', 'チアー']
+    },
+    uses: ['A', 'T'],
+    how: {
+      ko: ['디퓨저 3방울로 공간을 밝게', '손목·발바닥에 희석해 도포'],
+      en: ['3 drops in the diffuser to brighten a room', 'Diluted on the wrists and soles'],
+      ja: ['ディフューザーに3滴で部屋を明るく', '手首や足裏に希釈して塗布']
+    },
+    recipe: {
+      ko: { t: '업리프팅 디퓨저', s: ['치어 3방울 + 시트러스블리스 2방울', '오후 2시 전후 20분간 확산'] },
+      en: { t: 'Uplifting Diffuser', s: ['3 drops Cheer + 2 drops Citrus Bliss', 'Diffuse for 20 minutes around 2pm'] },
+      ja: { t: 'アップリフティング ディフューザー', s: ['チアー3滴＋シトラスブリス2滴', '午後2時前後に20分拡散'] }
+    },
+    cautions: {
+      ko: ['광독성이 있는 시트러스 계열이 포함되어 있습니다 — 도포 후 12시간 자외선을 피하세요', '반드시 희석해 사용하세요'],
+      en: ['Contains photosensitive citrus: avoid UV for 12 hours after topical use', 'Always dilute'],
+      ja: ['光毒性のあるシトラスを含みます——塗布後12時間は紫外線を避けて', '必ず希釈して使用']
+    },
+    pairs: ['citrus-bliss', 'motivate', 'wild-orange']
+  },
+  {
+    id: 'passion', type: 'blend', tone: ['#E3A497', '#B05744'],
+    name: { ko: '패션', en: 'Passion', ja: 'パッション' },
+    latin: 'Inspiring Blend',
+    eff: {
+      ko: '다채로운 시트러스와 따뜻한 스파이스로 설렘과 영감을 깨웁니다. 새 일을 구상하거나 무대 앞에 서기 전에 어울립니다.',
+      en: 'Layered citrus and warm spice wake up anticipation and inspiration — before a new project or a moment in front of others.',
+      ja: '重なり合うシトラスと温かいスパイスが、ときめきとひらめきを呼び覚えます。新しい企画や人前に立つ前に。'
+    },
+    kw: {
+      ko: ['열정', '영감', '설렘', '아이디어', '창의', '자신감', '패션'],
+      en: ['passion', 'inspiration', 'creative', 'idea', 'spark', 'confidence', 'passion blend'],
+      ja: ['情熱', 'インスピレーション', '創造', 'アイデア', '自信', 'パッション']
+    },
+    uses: ['A', 'T'],
+    how: {
+      ko: ['손바닥에 1방울을 묻혀 가슴 앞에서 호흡', '목 뒤에 희석해 도포'],
+      en: ['A drop on the palms, breathe in at the chest', 'Diluted on the back of the neck'],
+      ja: ['手のひらに1滴、胸の前で呼吸', '首の後ろに希釈して塗布']
+    },
+    recipe: {
+      ko: { t: '크리에이티브 룸', s: ['패션 2방울 + 레몬 2방울', '작업 전 20분간 확산해 공간의 공기를 바꾸기'] },
+      en: { t: 'Creative Room', s: ['2 drops Passion + 2 drops lemon', 'Diffuse for 20 minutes before you start work'] },
+      ja: { t: 'クリエイティブ ルーム', s: ['パッション2滴＋レモン2滴', '作業前に20分拡散して空気を変える'] }
+    },
+    cautions: {
+      ko: ['광독성이 있는 시트러스가 포함되어 도포 후 12시간 자외선을 피하세요', '향이 강하므로 소량부터 사용해 보세요'],
+      en: ['Contains photosensitive citrus — avoid UV for 12 hours after use', 'Strong aroma: start with small amounts'],
+      ja: ['光毒性のあるシトラスを含むため塗布後12時間は紫外線を避けて', '香りが強いので少量から']
+    },
+    pairs: ['motivate', 'cheer', 'wild-orange']
+  },
+  {
+    id: 'forgive', type: 'blend', tone: ['#BCD1C0', '#6B8F76'],
+    name: { ko: '포기브', en: 'Forgive', ja: 'フォーギブ' },
+    latin: 'Renewing Blend',
+    eff: {
+      ko: '베르가못·프랑킨센스·샌달우드 계열로 묵은 감정을 내려놓고 새로 시작할 자리를 만듭니다. 되새김질이 길어지는 밤에 어울립니다.',
+      en: 'Bergamot, frankincense and sandalwood help set down old feelings and make room to begin again — for nights when thoughts go round.',
+      ja: 'ベルガモット・フランキンセンス・サンダルウッドが古い感情を手放し、新しく始める余白をつくります。考えが巡る夜に。'
+    },
+    kw: {
+      ko: ['용서', '해방', '후회', '원망', '놓아주기', '과거', '마음', '포기브'],
+      en: ['forgive', 'release', 'regret', 'resentment', 'let go', 'past', 'heart', 'forgive blend'],
+      ja: ['許し', '解放', '後悔', '恨み', '手放す', '過去', '心', 'フォーギブ']
+    },
+    uses: ['A', 'T'],
+    how: {
+      ko: ['손바닥에 1방울을 묻혀 가슴 위에 얹고 호흡', '발바닥 중앙에 희석해 도포'],
+      en: ['A drop on the palms, rest a hand on the chest and breathe', 'Diluted on the centre of each sole'],
+      ja: ['手のひらに1滴、胸に手を当てて呼吸', '足裏の中央に希釈して塗布']
+    },
+    recipe: {
+      ko: { t: '렛 고 이브닝', s: ['포기브 2방울 + 라벤더 1방울', '저녁 디퓨저로 20분, 잠들기 전 3회 호흡'] },
+      en: { t: 'Let Go Evening', s: ['2 drops Forgive + 1 drop lavender', '20 minutes in the evening diffuser, three breaths before sleep'] },
+      ja: { t: 'レットゴー イブニング', s: ['フォーギブ2滴＋ラベンダー1滴', '夜に20分拡散、寝る前に3回呼吸'] }
+    },
+    cautions: {
+      ko: ['광독성이 있는 베르가못이 포함되어 있습니다', '반드시 희석해 사용하세요'],
+      en: ['Contains bergamot, which is photosensitive', 'Always dilute'],
+      ja: ['光毒性のあるベルガモットを含みます', '必ず希釈して使用']
+    },
+    pairs: ['frankincense', 'lavender', 'console']
+  },
+  {
+    id: 'console', type: 'blend', tone: ['#C8B8CF', '#87709A'],
+    name: { ko: '콘솔', en: 'Console', ja: 'コンソール' },
+    latin: 'Comforting Blend',
+    eff: {
+      ko: '플로럴과 우디의 포근한 향으로 상실과 슬픔 곁에 조용히 놓입니다. 말 대신 위로가 필요한 순간에 어울립니다.',
+      en: 'A soft floral-woody blend that sits quietly beside loss and sadness — for moments when comfort matters more than words.',
+      ja: 'フローラルとウッディの包み込む香りで、喪失や悲しみのそばに静かに寄り添います。言葉より慰めが必要な瞬間に。'
+    },
+    kw: {
+      ko: ['위로', '슬픔', '상실', '외로', '눈물', '안정', '마음', '콘솔'],
+      en: ['comfort', 'grief', 'loss', 'lonely', 'tears', 'soothe', 'heart', 'console'],
+      ja: ['慰め', '悲しみ', '喪失', '孤独', '涙', '安定', '心', 'コンソール']
+    },
+    uses: ['A', 'T'],
+    how: {
+      ko: ['손바닥에 1방울을 묻혀 3회 깊게 호흡', '목 뒤·가슴 위에 희석해 도포'],
+      en: ['A drop on the palms, three deep breaths', 'Diluted on the nape and upper chest'],
+      ja: ['手のひらに1滴、3回深く呼吸', '首の後ろと胸の上に希釈して塗布']
+    },
+    recipe: {
+      ko: { t: '컴포트 터치', s: ['콘솔 2방울 + 캐리어 오일 10mL', '어깨와 가슴 위에 천천히 펴 바르기'] },
+      en: { t: 'Comfort Touch', s: ['2 drops Console + 10mL carrier oil', 'Slowly over the shoulders and upper chest'] },
+      ja: { t: 'コンフォート タッチ', s: ['コンソール2滴＋キャリアオイル10mL', '肩と胸の上にゆっくり広げる'] }
+    },
+    cautions: {
+      ko: ['상실·슬픔이 길게 이어지면 전문 상담을 먼저 고려하세요', '반드시 희석해 사용하세요'],
+      en: ['If grief persists, please consider professional support first', 'Always dilute'],
+      ja: ['悲しみが長く続く場合は専門家のサポートを先に検討してください', '必ず希釈して使用']
+    },
+    pairs: ['forgive', 'peace', 'lavender']
+  },
+  {
+    id: 'peace', type: 'blend', tone: ['#A9C6D8', '#587E96'],
+    name: { ko: '피스', en: 'Peace', ja: 'ピース' },
+    latin: 'Reassuring Blend',
+    eff: {
+      ko: '라벤더·페퍼민트·클레리세이지 계열의 맑은 향으로 불안한 마음에 ‘괜찮아’를 건넵니다. 긴장되는 날의 중심을 잃지 않게 돕습니다.',
+      en: 'Lavender, peppermint and clary sage offer a steady reassurance to an anxious mind, keeping your centre on tense days.',
+      ja: 'ラベンダー・ペパーミント・クラリーセージの澄んだ香りで、不安な心に「大丈夫」を手渡します。緊張する日に中心を保つ助けに。'
+    },
+    kw: {
+      ko: ['불안', '평온', '안심', '걱정', '두려움', '긴장', '마음', '피스'],
+      en: ['anxious', 'anxiety', 'calm', 'worry', 'fear', 'tension', 'peace', 'reassure'],
+      ja: ['不安', '平穏', '安心', '心配', '恐れ', '緊張', '心', 'ピース']
+    },
+    uses: ['A', 'T'],
+    how: {
+      ko: ['디퓨저 3방울로 방을 조용하게', '손목·목 뒤에 희석해 도포'],
+      en: ['3 drops in the diffuser to quiet a room', 'Diluted on the wrists and nape'],
+      ja: ['ディフューザーに3滴で部屋を静かに', '手首と首の後ろに希釈して塗布']
+    },
+    recipe: {
+      ko: { t: '토닝 다운 디퓨저', s: ['피스 2방울 + 세레니티 2방울', '잠들기 30분 전 20분간 확산'] },
+      en: { t: 'Toning Down Diffuser', s: ['2 drops Peace + 2 drops Serenity', '20 minutes, 30 minutes before sleep'] },
+      ja: { t: 'トーニングダウン ディフューザー', s: ['ピース2滴＋セレニティ2滴', '就寝30分前から20分拡散'] }
+    },
+    cautions: {
+      ko: ['반드시 희석해 사용하세요', '임신 중에는 사용 전 전문가와 상의하세요'],
+      en: ['Always dilute', 'Consult a professional before use during pregnancy'],
+      ja: ['必ず希釈して使用', '妊娠中は使用前に専門家へご相談ください']
+    },
+    pairs: ['serenity', 'lavender', 'console']
   }
 ];
 
 var OIL_BY_ID = {};
 (function () { for (var i = 0; i < OILS.length; i++) { OIL_BY_ID[OILS[i].id] = OILS[i]; } })();
+
+/* 도감 무리 필터 — Nature's Rx 12 (한국 판매 6싱글 + 6블렌드) / 이모셔널 아로마테라피 6 */
+var NRX_IDS = ['copaiba', 'frankincense', 'lavender', 'lemon', 'peppermint', 'tea-tree',
+  'balance', 'breathe', 'deep-blue', 'digest-zen', 'on-guard', 'serenity'];
+var EMO_IDS = ['motivate', 'cheer', 'passion', 'forgive', 'console', 'peace'];
+function oilInSet(o, f) {
+  if (f === 'all') return true;
+  if (f === 'single' || f === 'blend') return o.type === f;
+  if (f === 'nrx') return NRX_IDS.indexOf(o.id) > -1;
+  if (f === 'emo') return EMO_IDS.indexOf(o.id) > -1;
+  return true;
+}
 
 function oilById(id) { return OIL_BY_ID[id] || null; }
 
@@ -2420,35 +2851,309 @@ var SYMPTOMS = [
     }
   },
   {
-    id: 'emotion', icon: 'i-heart', oils: ['bergamot', 'wild-orange', 'balance', 'ylang-ylang'],
+    id: 'emotion', icon: 'i-heart', oils: ['cheer', 'console', 'peace', 'forgive', 'passion', 'motivate'],
     tone: ['#B99BC0', '#6C4F78'],
-    name: { ko: '감정·밸런스', en: 'Mood & Balance', ja: '感情・バランス' },
+    name: { ko: '감정·마음 케어 (이모셔널)', en: 'Emotional Care', ja: '感情・マインドケア' },
     desc: {
-      ko: '기분의 파도 위에서 중심을 잠는 향',
-      en: 'Scents that hold your centre through a wave of feeling',
-      ja: '気分の波の上で中心を保つ香り'
+      ko: '이모셔널 아로마테라피 6종으로 마음의 파도를 다스리는 향',
+      en: 'The six Emotional Aromatherapy oils for the waves of a feeling',
+      ja: 'エモーショナルアロマセラピー6種で心の波を整える香り'
     },
-    prompt: { ko: '요즘 마음이 불안하고 기분 기복이 커요', en: 'I feel anxious and my mood keeps swinging', ja: '最近不安で気分の坂が大きいです' },
+    prompt: { ko: '요즘 마음이 가라앉고 무기력해요', en: 'My mood has sunk and I feel drained', ja: '最近気分が沈み、何もする気になれません' },
     kw: {
-      ko: ['감정', '불안', '우울', '스트레스', '기분', '짜증', '마음', '멘탈', '외로', '지쳐', '기복'],
-      en: ['mood', 'anxious', 'anxiety', 'sad', 'stress', 'irritable', 'mind', 'lonely', 'burnout', 'emotional'],
-      ja: ['感情', '不安', '落ち込み', 'ストレス', '気分', 'イライラ', '心', '孤独', '疲れ', 'ムラ']
+      ko: ['감정', '불안', '우울', '스트레스', '기분', '짜증', '마음', '멘탈', '외로', '지쳐', '기복', '무기력', '슬픔', '위로', '용서', '열정', '용기'],
+      en: ['mood', 'anxious', 'anxiety', 'sad', 'depressed', 'stress', 'irritable', 'mind', 'lonely', 'burnout', 'emotional', 'grief', 'forgive', 'passion'],
+      ja: ['感情', '不安', '落ち込み', 'ストレス', '気分', 'イライラ', '心', '孤独', '疲れ', 'ムラ', '無気力', '悲しみ', '慰め', '許し', '情熱']
     },
     blend: {
-      ko: { t: '하트 벨런스 블렌드', s: ['베르가못 2방울 + 세레니티 1방울 + 오렌지 1방울', '손바닥에 묻혀 가슴 위에 올리고 3회 깊게 호흡'], dose: '디퓨저 4방울 · 도포 2% · 베르가못은 광독성 주의' },
-      en: { t: 'Heart Balance Blend', s: ['2 bergamot + 1 Serenity + 1 wild orange', 'Rub between palms, rest on the chest, take three deep breaths'], dose: '4 drops to diffuse · 2% topical · bergamot is photosensitive' },
-      ja: { t: 'ハートバランス ブレンド', s: ['ベルガモット2滴＋セレニティ1滴＋オレンジ1滴', '手のひらになじませ胸に当て、3回深く呼吸'], dose: '拡散4滴・塗布2%・ベルガモットは光毒性に注意' }
+      ko: { t: '이모셔널 3·1·1 리추얼', s: ['치어 2방울 + 콘솔 1방울 + 피스 1방울 (손바닥)', '가슴 위에 손을 얹고 3회 깊게 호흡하며, 떠오르는 감정을 그대로 두기', '포기브·패션·모티베이트는 그날의 마음에 맞춰 1방울씩 바꿔 쓰기'], dose: '디퓨저 3~4방울 · 도포 2% · 시트러스는 광독성 주의' },
+      en: { t: 'Emotional 3·1·1 Ritual', s: ['2 Cheer + 1 Console + 1 Peace on the palms', 'Rest a hand on the chest, take three deep breaths, let the feeling be there', 'Swap in one drop of Forgive, Passion or Motivate for the mood of the day'], dose: '3-4 drops to diffuse · 2% topical · citrus is photosensitive' },
+      ja: { t: 'エモーショナル 3・1・1 リチュアル', s: ['チアー2滴＋コンソール1滴＋ピース1滴（手のひら）', '胸に手を当てて3回深く呼吸し、浮かぶ感情をそのままにする', 'フォーギブ・パッション・モチベートをその日の気分で1滴ずつ入れ替えて'], dose: '拡散3〜4滴・塗布2%・シトラスは光毒性に注意' }
     },
     cautions: {
-      ko: ['베르가못·오렌지는 도포 후 12시간 자외선을 피하세요', '불안이나 우울이 지속되면 전문가 상담을 받아 보세요'],
-      en: ['Avoid UV for 12 hours after applying bergamot or orange', 'If anxiety or low mood persists, please talk to a professional'],
-      ja: ['ベルガモット・オレンジの塗布後12時間は紫外線を避けて', '不安や落ち込みが続く場合は専門家にご相談を']
+      ko: ['불안·우울이 2주 이상 이어지면 전문가 상담을 먼저 받아 보세요', '시트러스가 포함된 오일은 도포 후 12시간 자외선을 피하세요'],
+      en: ['If low mood or anxiety lasts more than two weeks, talk to a professional first', 'Avoid UV for 12 hours after applying citrus oils'],
+      ja: ['不安・落ち込みが2週間以上続く場合は専門家にご相談を', 'シトラス入りのオイルは塗布後12時間紫外線を避けて']
     },
     follow: {
-      ko: ['지친 저녁에 좋은 향은?', '포장한 마음을 풀 때는?', '요가나 명상에 어울리는 조합은?'],
-      en: ['What suits a drained evening?', 'What helps when I feel wound up?', 'Which blend suits yoga or meditation?'],
-      ja: ['疲れた夜に合う香りは？', '張り詰めた気持ちをほぐすには？', 'ヨガや瞑想に合う組み合わせは？']
+      ko: ['무기력할 때 용기를 주는 향은?', '슬플 때 곁에 두는 오일은?', '용서가 필요한 밤에 쓸 조합은?'],
+      en: ['What gives courage when I feel drained?', 'Which oil sits with grief?', 'What blend suits a night that needs forgiveness?'],
+      ja: ['無気力なときに勇気をくれる香りは？', '悲しみのそばに置くオイルは？', '許しが必要な夜に合う組み合わせは？']
     }
+  }
+];
+
+/* =========================================================================
+   4a. AROMA_TOUCH — 아로마터치 테크닉 (데이비드 힐 박사) 4단계 8오일
+   8오일 모두 한국 판매 제품. 오일별 역할 + 손동작을 함께 보여 준다.
+   ========================================================================= */
+var AROMA_TOUCH = {
+  benefits: [
+    {
+      icon: 'i-leaf', bg: '#EFF3E7', fg: '#3F5F4C',
+      t: { ko: '자율신경 균형', en: 'Autonomic balance', ja: '自律神経のバランス' },
+      d: {
+        ko: '느리고 일정한 손길이 교감신경의 긴장을 낮춰 부교감 쪽으로 균형을 되돌립니다.',
+        en: 'Slow, even touch eases sympathetic tension and tips the balance back toward rest.',
+        ja: 'ゆっくり一定のタッチが交感神経の緊張を下げ、休息側へバランスを戻します。'
+      }
+    },
+    {
+      icon: 'i-heart', bg: '#F7EDEF', fg: '#9C5B66',
+      t: { ko: '스트레스 완화', en: 'Stress relief', ja: 'ストレス緩和' },
+      d: {
+        ko: '30분의 반복되는 리듬이 호흡을 느리게 하고 몸의 긴장을 풀어 줍니다.',
+        en: 'Thirty minutes of repeated rhythm slows the breath and releases held tension.',
+        ja: '30分の繰り返しのリズムが呼吸をゆるめ、体の緊張をほどきます。'
+      }
+    },
+    {
+      icon: 'i-shield', bg: '#F9EFDD', fg: '#94602F',
+      t: { ko: '면역 지원', en: 'Immune support', ja: '免疫サポート' },
+      d: {
+        ko: '티트리·온가드 단계가 계절 방어 루틴을 함께합니다.',
+        en: 'The tea tree and On Guard steps add a seasonal defence ritual.',
+        ja: 'ティートゥリーとオンガードのステップが季節の防御ルーティンを添えます。'
+      }
+    },
+    {
+      icon: 'i-wind', bg: '#E6F2F3', fg: '#34757F',
+      t: { ko: '순환·항상성', en: 'Circulation & balance', ja: '循環と恒常性' },
+      d: {
+        ko: '림프를 쓸어 올려 순환을 돕고, 몸이 스스로 균형을 찾도록 합니다.',
+        en: 'Sweeping strokes support lymph flow and let the body find its own balance.',
+        ja: '流す手の動きがリンパの流れを助け、体が自ら整うのを支えます。'
+      }
+    }
+  ],
+  steps: [
+    {
+      n: 1,
+      name: { ko: '스트레스 관리', en: 'Stress management', ja: 'ストレスマネジメント' },
+      tag: { ko: 'STEP 1 · BALANCE + LAVENDER', en: 'STEP 1 · BALANCE + LAVENDER', ja: 'STEP 1 · バランス＋ラベンダー' },
+      oils: [
+        {
+          id: 'balance',
+          motion: { ko: '오일 도포', en: 'Apply', ja: 'オイル塗布' },
+          role: {
+            ko: '척추를 따라 3~4방울을 부드럽게 도포해 들뜬 신경을 먼저 가라앉힙니다.',
+            en: 'Three or four drops along the spine settle a busy nervous system first.',
+            ja: '背骨に沿って3〜4滴をやさしくのせ、高ぶった神経をまず静めます。'
+          }
+        },
+        {
+          id: 'lavender',
+          motion: { ko: '시계방향 3회', en: '3 clockwise circles', ja: '時計回り3回' },
+          role: {
+            ko: '등 전체를 시계 방향으로 3바퀴 부드럽게 돌며 긴장을 풀고 호흡을 고릅니다.',
+            en: 'Three slow clockwise circles over the back release tension and steady the breath.',
+            ja: '背中全体を時計回りに3回ゆっくり回し、緊張をほどいて呼吸を整えます。'
+          }
+        }
+      ]
+    },
+    {
+      n: 2,
+      name: { ko: '면역 지원', en: 'Immune support', ja: '免疫サポート' },
+      tag: { ko: 'STEP 2 · TEA TREE + ON GUARD', en: 'STEP 2 · TEA TREE + ON GUARD', ja: 'STEP 2 · ティートゥリー＋オンガード' },
+      oils: [
+        {
+          id: 'tea-tree',
+          motion: { ko: '교대 손바닥 밀기', en: 'Alternating palms', ja: '左右の手のひら' },
+          role: {
+            ko: '양손을 교대로 밀어 올려 등 근육의 결을 풀고 피부를 정돈합니다.',
+            en: 'Alternating palms push up the back to soften muscle fibres and refresh the skin.',
+            ja: '両手を交互に押し上げ、背中の筋肉の流れをほぐして肌を整えます。'
+          }
+        },
+        {
+          id: 'on-guard',
+          motion: { ko: '5존 활성화', en: 'Activate 5 zones', ja: '5ゾーン活性' },
+          role: {
+            ko: '등을 나눈 5개 존을 순서대로 눌러 계절 방어 반응을 깨웁니다.',
+            en: 'Press the five zones of the back in order to wake the seasonal defence response.',
+            ja: '背中を分けた5つのゾーンを順に押し、季節の防御反応を目覚めさせます。'
+          }
+        }
+      ]
+    },
+    {
+      n: 3,
+      name: { ko: '염증 반응 완화', en: 'Ease the inflammatory response', ja: '炎症反応の緩和' },
+      tag: { ko: 'STEP 3 · AROMATOUCH + DEEP BLUE', en: 'STEP 3 · AROMATOUCH + DEEP BLUE', ja: 'STEP 3 · アロマタッチ＋ディープブルー' },
+      oils: [
+        {
+          id: 'aroma-touch',
+          motion: { ko: '귀 이완', en: 'Ear relaxation', ja: '耳のリラックス' },
+          role: {
+            ko: '귓바퀴와 귀 뒤를 부드럽게 눌러 신경을 이완시키는 손길로 이어집니다.',
+            en: 'Gentle pressure around the ear and behind it relaxes the nervous system.',
+            ja: '耳のふちと耳の後ろをやさしく押し、神経をゆるめる手の動きにつなぎます。'
+          }
+        },
+        {
+          id: 'deep-blue',
+          motion: { ko: '엄지 걷기', en: 'Thumb walking', ja: '親指歩き' },
+          role: {
+            ko: '엄지로 오금과 발바닥을 걷듯 눌러 뻐근한 부위의 긴장을 풉니다.',
+            en: 'Thumbs walk along the back of the knees and soles to release tight spots.',
+            ja: '親指で膝裏と足裏を歩くように押し、こわばった部位の緊張をほどきます。'
+          }
+        }
+      ]
+    },
+    {
+      n: 4,
+      name: { ko: '항상성 회복', en: 'Return to homeostasis', ja: '恒常性の回復' },
+      tag: { ko: 'STEP 4 · WILD ORANGE + PEPPERMINT', en: 'STEP 4 · WILD ORANGE + PEPPERMINT', ja: 'STEP 4 · ワイルドオレンジ＋ペパーミント' },
+      oils: [
+        {
+          id: 'wild-orange',
+          motion: { ko: '발 3·5존', en: 'Foot zones 3 & 5', ja: '足の3・5ゾーン' },
+          role: {
+            ko: '발바닥 3존·5존을 자극해 기분을 밝히고 터치를 마무리합니다.',
+            en: 'Zones three and five of the sole brighten the mood and close the touch.',
+            ja: '足裏の3・5ゾーンを刺激して気分を明るくし、タッチを締めくくります。'
+          }
+        },
+        {
+          id: 'peppermint',
+          motion: { ko: '림프 순환', en: 'Lymph flow', ja: 'リンパの流れ' },
+          role: {
+            ko: '발끝에서 심장 방향으로 가볍게 쓸어 올려 림프 순환과 상쾌한 마무리를 돕습니다.',
+            en: 'Light sweeps from the toes toward the heart help lymph flow and a fresh finish.',
+            ja: '足先から心臓へ向かって軽く流し、リンパの流れとすっきりした締めくくりを助けます。'
+          }
+        }
+      ]
+    }
+  ],
+  motions: [
+    { ko: '오일 도포', en: 'Apply the oil', ja: 'オイル塗布' },
+    { ko: '시계방향 3회', en: '3 clockwise circles', ja: '時計回り3回' },
+    { ko: '교대 손바닥 밀기', en: 'Alternating palms', ja: '左右の手のひら' },
+    { ko: '5존 활성화', en: 'Activate 5 zones', ja: '5ゾーン活性' },
+    { ko: '귀 이완', en: 'Ear relaxation', ja: '耳のリラックス' },
+    { ko: '엄지 걷기', en: 'Thumb walking', ja: '親指歩き' },
+    { ko: '발 3·5존', en: 'Foot zones 3 & 5', ja: '足の3・5ゾーン' },
+    { ko: '림프 순환', en: 'Lymph flow', ja: 'リンパの流れ' }
+  ]
+};
+
+/* =========================================================================
+   4b. TARGETS — 타깃 솔루션 5루틴 (한국 판매 오일만 사용)
+   수면·호흡·호르몬·통증·대사. oils에는 도감에 있는 ID만, more에는 이름만 안내.
+   ========================================================================= */
+var TARGETS = [
+  {
+    id: 'sleep', icon: 'i-moon', tone: ['#8E7BA8', '#4B3F63'], oils: ['serenity', 'lavender', 'cedarwood'], more: [],
+    name: { ko: '수면', en: 'Sleep', ja: '睡眠' },
+    tagline: { ko: '세레니티 · 라벤더 · 시더우드', en: 'Serenity · Lavender · Cedarwood', ja: 'セレニティ・ラベンダー・シダーウッド' },
+    why: {
+      ko: '세레니티로 저녁의 공기를 바꾸고, 라벤더로 긴장을 낮추고, 시더우드로 호흡의 리듬을 느리게 만듭니다.',
+      en: 'Serenity resets the evening air, lavender lowers tension, and cedarwood slows the rhythm of the breath.',
+      ja: 'セレニティで夜の空気を変え、ラベンダーで緊張を下げ、シダーウッドで呼吸のリズムをゆるめます。'
+    },
+    steps: {
+      ko: ['잠들기 30분 전 디퓨저에 세레니티 2방울 + 라벤더 2방울, 20분간', '발바닥 중앙에 세레니티 1방울 (민감하면 캐리어 오일 2배로 희석)', '베개 옆 티슈에 시더우드 1방울 — 같은 시간대에 매일 반복하기'],
+      en: ['30 minutes before bed: 2 Serenity + 2 lavender in the diffuser, 20 minutes', 'One drop of Serenity on the centre of each sole (double the carrier oil if sensitive)', 'A drop of cedarwood on a tissue by the pillow — repeat at the same hour each night'],
+      ja: ['就寝30分前にセレニティ2滴＋ラベンダー2滴を20分拡散', '足裏の中央にセレニティ1滴（敏感ならキャリアオイルを倍量）', '枕元のティッシュにシダーウッド1滴——毎日同じ時間に']
+    },
+    dose: { ko: '디퓨저 4방울 · 도포 2%', en: '4 drops to diffuse · 2% topical', ja: '拡散4滴・塗布2%' },
+    cautions: {
+      ko: ['어린이 방에서는 확산량을 절반으로 줄이세요', '수면제를 복용 중이면 전문가와 상의하세요'],
+      en: ['Halve the amount in a child’s room', 'If you take sleep medication, consult a professional'],
+      ja: ['子どもの部屋では半量に', '睡眠薬を服用中の方は専門家にご相談ください']
+    },
+    ask: { ko: '잠들기 어려운 밤에 쓸 실내 루틴을 알려줘', en: 'Give me a bedtime routine for nights I cannot fall asleep', ja: '眠れない夜のためのルーティンを教えて' }
+  },
+  {
+    id: 'breathing', icon: 'i-wind', tone: ['#7FAEB8', '#3D6C77'], oils: ['breathe', 'eucalyptus', 'tea-tree'], more: [],
+    name: { ko: '호흡', en: 'Breathing', ja: '呼吸' },
+    tagline: { ko: '이지에어 · 유칼립투스 · 티트리', en: 'Breathe · Eucalyptus · Tea Tree', ja: 'イージーエア・ユーカリ・ティートゥリー' },
+    why: {
+      ko: '이지에어로 숨을 열고, 유칼립투스로 공기를 맑히고, 티트리로 공간을 정돈합니다.',
+      en: 'Breathe opens the breath, eucalyptus clears the air, and tea tree tidies the space.',
+      ja: 'イージーエアで呼吸をひらき、ユーカリで空気を澄ませ、ティートゥリーで空間を整えます。'
+    },
+    steps: {
+      ko: ['가습기나 디퓨저에 이지에어 3방울 + 유칼립투스 1방울', '가슴 위쪽과 목 앞쪽에 이지에어 1방울 + 캐리어 오일 10mL 희석해 도포', '샤워 후 김 위에 티트리 1방울 — 10분간 깊게 호흡'],
+      en: ['3 Breathe + 1 eucalyptus in the diffuser or humidifier', 'Dilute 1 drop Breathe in 10mL carrier oil, apply to upper chest and throat', 'One drop of tea tree on a warm shower tile — breathe deeply for ten minutes'],
+      ja: ['加湿器やディフューザーにイージーエア3滴＋ユーカリ1滴', '胸上部と喉にイージーエア1滴＋キャリアオイル10mLを希釈して塗布', 'シャワーの湯にティートゥリー1滴——10分深く呼吸']
+    },
+    dose: { ko: '디퓨저 4방울 · 도포 2%', en: '4 drops to diffuse · 2% topical', ja: '拡散4滴・塗布2%' },
+    cautions: {
+      ko: ['6세 이하 어린이 얼굴에는 사용하지 마세요', '고열·호흡곤란이 있으면 먼저 진료를 받으세요'],
+      en: ['Keep away from the faces of children under six', 'With fever or breathing difficulty, seek medical care first'],
+      ja: ['6歳以下の子どもの顔には使わないでください', '発熱や呼吸困難がある場合はまず受診を']
+    },
+    ask: { ko: '환절기 코막힘에 쓸 호흡 루틴 알려줘', en: 'Suggest a breathing routine for a stuffy seasonal nose', ja: '季節の変わり目の鼻づまりに合う呼吸ルーティンを教えて' }
+  },
+  {
+    id: 'hormone', icon: 'i-target', tone: ['#C99AA0', '#7E4C53'], oils: ['geranium', 'cypress', 'frankincense'], more: ['클래리캄', '클래리 세이지', '위스퍼'],
+    name: { ko: '호르몬', en: 'Hormones', ja: 'ホルモン' },
+    tagline: { ko: '클래리캄 · 클래리 세이지 · 제라늄', en: 'ClaryCalm · Clary Sage · Geranium', ja: 'クラリカルム・クラリーセージ・ゼラニウム' },
+    why: {
+      ko: '클래리캄과 클래리 세이지로 주기의 흐름을 부드럽게 하고, 제라늄과 사이프러스로 하복부의 온기를 지켜 줍니다.',
+      en: 'ClaryCalm and clary sage soften the cycle, while geranium and cypress keep the lower belly warm.',
+      ja: 'クラリカルムとクラリーセージで周期の流れをなめらかにし、ゼラニウムとサイプレスで下腹部の温もりを保ちます。'
+    },
+    steps: {
+      ko: ['아랫배에 클래리캄 2~3방울을 캐리어 오일로 희석해 시계 방향으로 둥글게', '제라늄 2방울 + 사이프러스 1방울 + 캐리어 오일 10mL — 허리와 아랫배에 부드럽게 마사지', '불편한 날에는 클래리 세이지 1방울을 발바닥에, 온찜질과 함께'],
+      en: ['Dilute 2-3 drops ClaryCalm in carrier oil and circle clockwise over the lower belly', '2 geranium + 1 cypress + 10mL carrier oil — gentle massage on the lower back and belly', 'On difficult days, one drop of clary sage on the soles with a warm compress'],
+      ja: ['下腹部にクラリカルム2〜3滴をキャリアオイルで希釈し時計回りに', 'ゼラニウム2滴＋サイプレス1滴＋キャリアオイル10mLで腰と下腹部をやさしくマッサージ', 'つらい日はクラリーセージ1滴を足裏に、温湿布と一緒に']
+    },
+    dose: { ko: '도포 2~3% · 향은 디퓨저 3방울', en: '2-3% topical · 3 drops to diffuse', ja: '塗布2〜3%・拡散3滴' },
+    cautions: {
+      ko: ['임신 중·수유 중에는 사용 전 전문가와 상의하세요', '생리통이 심하거나 주기가 무너지면 산부인과 진료를 먼저 받으세요'],
+      en: ['Consult a professional before use during pregnancy or breastfeeding', 'For severe pain or a disrupted cycle, see a doctor first'],
+      ja: ['妊娠中・授乳中は使用前に専門家へご相談ください', '生理痛が強い、周期が乱れる場合はまず受診を']
+    },
+    ask: { ko: '생리 전 붓기와 기분 기복에 쓸 루틴 알려줘', en: 'Give me a routine for pre-period bloating and mood dips', ja: '生理前のむくみと気分の落ち込みに合うルーティンを教えて' }
+  },
+  {
+    id: 'pain', icon: 'i-zap', tone: ['#7C93B8', '#3F547A'], oils: ['deep-blue', 'copaiba', 'peppermint'], more: [],
+    name: { ko: '통증', en: 'Discomfort', ja: '痛み' },
+    tagline: { ko: '딥블루 · 코파이바 · 페퍼민트', en: 'Deep Blue · Copaiba · Peppermint', ja: 'ディープブルー・コパイバ・ペパーミント' },
+    why: {
+      ko: '딥블루로 뻐근함을 식히고, 코파이바로 깊은 온기를 더하고, 페퍼민트로 상쾌하게 마무리합니다.',
+      en: 'Deep Blue cools the ache, copaiba adds deep warmth, peppermint finishes fresh.',
+      ja: 'ディープブルーでこわばりを冷まし、コパイバで深い温もりを添え、ペパーミントですっきり締めます。'
+    },
+    steps: {
+      ko: ['딥블루 2방울 + 코파이바 2방울 + 캐리어 오일 10mL — 뻐근한 부위에 하루 2회', '운동 후에는 페퍼민트 1방울을 더해 가볍게 문지르기', '목·어깨가 굳은 날은 디퓨저에 코파이바 2방울 + 라벤더 1방울'],
+      en: ['2 Deep Blue + 2 copaiba + 10mL carrier oil — twice a day on the tight area', 'After exercise, add one drop of peppermint and rub lightly', 'For a stiff neck and shoulders, 2 copaiba + 1 lavender in the diffuser'],
+      ja: ['ディープブルー2滴＋コパイバ2滴＋キャリアオイル10mL——こわばった部位に1日2回', '運動後はペパーミント1滴を足して軽くこする', '首や肩が固い日はコパイバ2滴＋ラベンダー1滴を拡散']
+    },
+    dose: { ko: '도포 2~3% · 국소 부위만', en: '2-3% topical · local areas only', ja: '塗布2〜3%・局所のみ' },
+    cautions: {
+      ko: ['눈·점막·상처 부위에는 사용하지 마세요', '통증이 2주 이상 지속되면 진료를 받으세요'],
+      en: ['Never apply to eyes, mucous membranes or broken skin', 'If pain lasts more than two weeks, see a doctor'],
+      ja: ['目・粘膜・傷口には使わないでください', '痛みが2週間以上続く場合は受診を']
+    },
+    ask: { ko: '무릎이 뻐근할 때 쓸 오일 루틴 알려줘', en: 'Suggest an oil routine for stiff knees', ja: '膝のこわばりに合うオイルルーティンを教えて' }
+  },
+  {
+    id: 'metabolism', icon: 'i-sparkle', tone: ['#B58A5E', '#6E4B2A'], oils: ['lemon', 'peppermint', 'geranium'], more: ['메타파워'],
+    name: { ko: '대사', en: 'Metabolism', ja: '代謝' },
+    tagline: { ko: '메타파워 · 레몬 · 페퍼민트', en: 'MetaPWR · Lemon · Peppermint', ja: 'メタパワー・レモン・ペパーミント' },
+    why: {
+      ko: '메타파워로 아침의 대사 리듬을 깨우고, 레몬으로 산뜻하게 시작하고, 페퍼민트로 식후를 편안하게 정돈합니다.',
+      en: 'MetaPWR wakes the morning metabolic rhythm, lemon starts the day fresh, peppermint settles the hours after a meal.',
+      ja: 'メタパワーで朝の代謝リズムを目覚めさせ、レモンで爽やかに始め、ペパーミントで食後を穏やかに整えます。'
+    },
+    steps: {
+      ko: ['아침 공복에 물 250mL + 레몬 1방울 (유리컵)', '복부에 메타파워 2방울 + 캐리어 오일 10mL를 시계 방향으로', '식후 더부룩하면 페퍼민트 1방울을 손바닥에 묻혀 깊게 3회 호흡'],
+      en: ['On an empty stomach: 250mL water + 1 drop lemon in a glass', '2 drops MetaPWR + 10mL carrier oil, circled clockwise on the belly', 'After a heavy meal, one drop of peppermint on the palms and three deep breaths'],
+      ja: ['朝の空腹時に水250mL＋レモン1滴（ガラス容器）', '腹部にメタパワー2滴＋キャリアオイル10mLを時計回りに', '食後に重いときはペパーミント1滴を手のひらに、3回深く呼吸']
+    },
+    dose: { ko: '디퓨저 3방울 · 도포 2% · 레몬은 물에 희석', en: '3 drops to diffuse · 2% topical · dilute lemon in water', ja: '拡散3滴・塗布2%・レモンは水で希釈' },
+    cautions: {
+      ko: ['레몬은 도포 후 12시간 자외선을 피하세요(광독성)', '식사·체중·질환 관리는 오일만으로 접근하지 마세요'],
+      en: ['Lemon is photosensitive: avoid UV for 12 hours after topical use', 'Do not rely on oils alone for diet, weight or medical care'],
+      ja: ['レモンは塗布後12時間紫外線を避けて（光毒性）', '食事・体重・疾患の管理をオイルだけで行わないでください']
+    },
+    ask: { ko: '아침 대사 루틴을 오일로 어떻게 만들까?', en: 'How do I build a morning metabolism routine with oils?', ja: '朝の代謝ルーティンをオイルでどう作る？' }
   }
 ];
 
@@ -2677,6 +3382,60 @@ var AromaEngine = (function () {
     }
   };
 
+  /* 아로마터치 순서를 묻는 질문은 로컬 엔진에서도 4단계 순서를 바로 준다. */
+  var AT_KW = {
+    ko: ['아로마터치', '아로마 터치'],
+    en: ['aromatouch', 'aroma touch'],
+    ja: ['アロマタッチ']
+  };
+  var AT_COPY = {
+    ko: {
+      intro: '아로마터치는 4단계 8가지 오일로 진행합니다. 1단계 스트레스 관리(밸런스·라벤더) → 2단계 면역 지원(티트리·온가드) → 3단계 염증 반응 완화(아로마터치·딥블루) → 4단계 항상성 회복(와일드 오렌지·페퍼민트) 순서이고, 오일마다 정해진 손동작이 따라붙습니다.',
+      recipe: {
+        t: '4단계 · 8가지 오일 순서',
+        s: [
+          '1단계 스트레스 관리 — 밸런스(오일 도포) → 라벤더(시계방향 3회)',
+          '2단계 면역 지원 — 티트리(교대 손바닥 밀기) → 온가드(5존 활성화)',
+          '3단계 염증 반응 완화 — 아로마터치(귀 이완) → 딥블루(엄지 걷기)',
+          '4단계 항상성 회복 — 와일드 오렌지(발 3·5존) → 페퍼민트(림프 순환)'
+        ],
+        dose: '오일은 2% 희석, 등 척추를 따라 3~4방울 · 마무리는 발끝에서 심장 방향으로'
+      },
+      cautions: ['마사지테라피스트·의료 행위가 아닌 웰니스 홈케어로 활용하세요', '임신 중이거나 지병·복용 약이 있으면 전문가와 상의하세요'],
+      follow: ['1단계 밸런스·라벤더 손동작만 자세히 알려줘', '아로마터치를 혼자 할 때 주의할 점은?', '발 3·5존은 어떻게 찾나요?']
+    },
+    en: {
+      intro: 'AromaTouch runs in four steps with eight oils: stress management (Balance, Lavender) → immune support (Tea Tree, On Guard) → easing the inflammatory response (AromaTouch, Deep Blue) → return to homeostasis (Wild Orange, Peppermint), each oil paired with its own hand movement.',
+      recipe: {
+        t: 'Four steps · eight oils in order',
+        s: [
+          'Step 1 stress — Balance (apply) → Lavender (3 clockwise circles)',
+          'Step 2 immune — Tea Tree (alternating palms) → On Guard (activate 5 zones)',
+          'Step 3 inflammatory response — AromaTouch (ear relaxation) → Deep Blue (thumb walking)',
+          'Step 4 homeostasis — Wild Orange (foot zones 3 & 5) → Peppermint (lymph flow)'
+        ],
+        dose: 'Dilute to 2%, 3-4 drops along the spine · finish sweeping from toes toward the heart'
+      },
+      cautions: ['Use as wellness home care, not massage therapy or medical treatment', 'If pregnant or managing a health condition, ask a professional first'],
+      follow: ['Walk me through step 1 Balance and Lavender', 'What should I watch when doing AromaTouch alone?', 'How do I find foot zones 3 and 5?']
+    },
+    ja: {
+      intro: 'アロマタッチは4ステップ・8つのオイルで行います。ステップ1 ストレス（バランス・ラベンダー）→ ステップ2 免疫（ティートゥリー・オンガード）→ ステップ3 炎症反応の緩和（アロマタッチ・ディープブルー）→ ステップ4 恒常性（ワイルドオレンジ・ペパーミント）の順で、オイルごとに決まった手の動きがあります。',
+      recipe: {
+        t: '4ステップ・8オイルの順序',
+        s: [
+          'ステップ1 ストレス — バランス（塗布）→ ラベンダー（時計回り3回）',
+          'ステップ2 免疫 — ティートゥリー（左右の手のひら）→ オンガード（5ゾーン活性）',
+          'ステップ3 炎症反応 — アロマタッチ（耳のリラックス）→ ディープブルー（親指歩き）',
+          'ステップ4 恒常性 — ワイルドオレンジ（足の3・5ゾーン）→ ペパーミント（リンパの流れ）'
+        ],
+        dose: '2%に希釈し背骨に沿って3〜4滴・仕上げは足先から心臓へ'
+      },
+      cautions: ['マッサージや医療行為ではなく、ウェルネスのホームケアとして', '妊娠中、疾患や服薬がある場合は専門家にご相談ください'],
+      follow: ['ステップ1のバランスとラベンダーの手の動きを詳しく', '一人でアロマタッチをするときの注意は？', '足の3・5ゾーンはどこ？']
+    }
+  };
+
   var SAFETY = {
     ko: ['임신', '임산부', '수유', '아기', '영유아', '신생아', '복용', '약을', '부작용', '알레르기', '아이', '어린이'],
     en: ['pregnant', 'pregnancy', 'breastfeeding', 'baby', 'infant', 'medication', 'medicine', 'allergy', 'allergic', 'child', 'children', 'kid'],
@@ -2796,6 +3555,15 @@ var AromaEngine = (function () {
     var res = analyse(hay);
     var picked = pickOils(res);
     var c = COPY[lang];
+    if (anyHit(hay, AT_KW)) {
+      var atc = AT_COPY[lang];
+      return {
+        mode: 'demo', lang: lang, intent: 'aromatouch', symptomId: null,
+        oils: ['balance', 'lavender', 'tea-tree', 'on-guard', 'aroma-touch', 'deep-blue', 'wild-orange', 'peppermint'],
+        intro: atc.intro, recipe: atc.recipe, cautions: atc.cautions, followups: atc.follow,
+        disclaimer: c.disclaimer
+      };
+    }
     var safety = anyHit(hay, SAFETY);
     var greet = greetingish(text, hay);
 
@@ -2946,6 +3714,12 @@ var el = {
   intro: document.getElementById('intro'),
   introPills: document.getElementById('introPills'),
   symlist: document.getElementById('symlist'),
+  targetlist: document.getElementById('targetlist'),
+  touchHero: document.getElementById('touchHero'),
+  touchBenefits: document.getElementById('touchBenefits'),
+  touchSteps: document.getElementById('touchSteps'),
+  touchMotions: document.getElementById('touchMotions'),
+  touchAsk: document.getElementById('touchAsk'),
   libgrid: document.getElementById('libgrid'),
   libempty: document.getElementById('libempty'),
   libq: document.getElementById('libq'),
@@ -3368,13 +4142,81 @@ function renderSymptoms() {
   el.symlist.innerHTML = out;
 }
 
+/* ---------- targeted routines ---------- */
+function tgtById(id) {
+  for (var i = 0; i < TARGETS.length; i++) if (TARGETS[i].id === id) return TARGETS[i];
+  return null;
+}
+function renderTargets() {
+  if (!el.targetlist) return;
+  var L = state.lang;
+  var out = '';
+  TARGETS.forEach(function (t) {
+    out += '<button type="button" class="symcard c-' + escAttr(t.id) + '" data-act="target" data-id="' + escAttr(t.id) + '">' +
+      '<span class="sic"><svg><use href="#' + t.icon + '"></use></svg></span>' +
+      '<span class="stx"><b>' + esc(t.name[L]) + '</b><span>' + esc(t.tagline[L]) + '</span></span>' +
+      '<span class="arr"><svg><use href="#i-arrow"></use></svg></span></button>';
+  });
+  el.targetlist.innerHTML = out;
+}
+
+/* ---------- aroma touch ---------- */
+function renderTouch() {
+  var L = state.lang;
+  if (el.touchHero) {
+    el.touchHero.innerHTML = '<span class="th-mark">' + esc(T('touch.heroMark', L)) + '</span>' +
+      '<h3>' + esc(T('touch.heroH', L)) + '</h3>' +
+      '<p>' + esc(T('touch.heroP', L)) + '</p>' +
+      '<p class="th-src">' + esc(T('touch.heroSrc', L)) + '</p>';
+  }
+  if (el.touchBenefits) {
+    var b = '';
+    AROMA_TOUCH.benefits.forEach(function (x) {
+      b += '<div class="benefit" style="--bic-bg:' + x.bg + ';--bic-fg:' + x.fg + '">' +
+        '<span class="bi"><svg><use href="#' + x.icon + '"></use></svg></span>' +
+        '<b>' + esc(x.t[L]) + '</b><span>' + esc(x.d[L]) + '</span></div>';
+    });
+    el.touchBenefits.innerHTML = b;
+  }
+  if (el.touchSteps) {
+    var out = '';
+    AROMA_TOUCH.steps.forEach(function (s) {
+      out += '<div class="stepcard"><div class="sh"><span class="sn">' + s.n + '</span>' +
+        '<span class="st"><b>' + esc(s.name[L]) + '</b><span>' + esc(s.tag[L]) + '</span></span></div>';
+      s.oils.forEach(function (it) {
+        var o = oilById(it.id);
+        if (!o) return;
+        out += '<button type="button" class="oirow" data-act="oil" data-id="' + escAttr(o.id) + '">' +
+          '<span class="oidot">' + oilThumb(o) + '<span class="mono">' + esc(monogram(o, L)) + '</span></span>' +
+          '<span class="oitx"><b>' + esc(o.name[L]) + '<i>' + esc(it.motion[L]) + '</i></b>' +
+          '<span>' + esc(it.role[L]) + '</span></span>' +
+          '<span class="oiarr"><svg><use href="#i-arrow"></use></svg></span></button>';
+      });
+      out += '</div>';
+    });
+    el.touchSteps.innerHTML = out;
+  }
+  if (el.touchMotions) {
+    var m = '';
+    AROMA_TOUCH.motions.forEach(function (x, i) {
+      m += '<li><b>' + (i + 1) + '</b>' + esc(x[L]) + '</li>';
+    });
+    el.touchMotions.innerHTML = m;
+  }
+  if (el.touchAsk) {
+    el.touchAsk.setAttribute('data-q', T('touch.ask', L));
+    var sp = el.touchAsk.querySelector('span');
+    if (sp) sp.textContent = T('touch.cta', L);
+  }
+}
+
 /* ---------- library ---------- */
 function renderLibrary() {
   var q = (state.query || '').trim().toLowerCase();
   var out = '';
   var shown = 0;
   OILS.forEach(function (o) {
-    if (state.filter !== 'all' && o.type !== state.filter) return;
+    if (!oilInSet(o, state.filter)) return;
     if (q) {
       var hay = (o.name.ko + ' ' + o.name.en + ' ' + o.name.ja + ' ' + o.latin).toLowerCase();
       if (hay.indexOf(q) === -1) return;
@@ -3499,6 +4341,44 @@ function openSymptom(id) {
 
   html += '<button type="button" class="btn-primary" data-act="ask" data-q="' + escAttr(s.prompt[L]) + '">' +
     '<svg><use href="#i-chat"></use></svg>' + esc(T('sym.ask', L)) + '</button>';
+
+  openSheet(html);
+}
+
+function openTarget(id) {
+  var t = tgtById(id);
+  if (!t) return;
+  var L = state.lang;
+
+  var html = '<div class="oil-hero" style="background:linear-gradient(150deg,' + t.tone[0] + ',' + t.tone[1] + ')">' +
+    '<div class="oh-cap oh-icon"><svg><use href="#' + t.icon + '"></use></svg></div>' +
+    '<div class="oh-tx"><b>' + esc(t.name[L]) + '</b><i>' + esc(t.tagline[L]) + '</i></div></div>';
+
+  html += '<div class="detail-sec"><h4><svg><use href="#i-sparkle"></use></svg>' + esc(T('tgt.why', L)) + '</h4><p>' + esc(t.why[L]) + '</p></div>';
+
+  html += '<div class="detail-sec"><h4><svg><use href="#i-drop"></use></svg>' + esc(T('sym.oils', L)) + '</h4><div class="pairstrip">';
+  (t.oils || []).forEach(function (oid) {
+    var o = oilById(oid);
+    if (!o) return;
+    html += '<button type="button" data-act="oil" data-id="' + escAttr(o.id) + '">' +
+      '<span class="pdot">' + oilThumb(o) + '</span>' + esc(o.name[L]) + '</button>';
+  });
+  html += '</div>';
+  if (t.more && t.more.length) html += '<p style="margin:7px 0 0;font-size:10.6px;line-height:1.6;color:#7C857E">+ ' + esc(t.more.join(' · ')) + '</p>';
+  html += '</div>';
+
+  html += '<div class="blendbox"><div class="bt">' + esc(T('tgt.routine', L)) + ' · ' + esc(t.tagline[L]) + '</div><ol>';
+  (t.steps[L] || []).forEach(function (x) { html += '<li>' + esc(x) + '</li>'; });
+  html += '</ol>';
+  if (t.dose) html += '<span class="dose">' + esc(T('tgt.dose', L)) + ' · ' + esc(t.dose[L]) + '</span>';
+  html += '</div>';
+
+  html += '<div class="detail-sec"><h4><svg><use href="#i-shield"></use></svg>' + esc(T('ans.caution', L)) + '</h4><ul class="warnlist">';
+  (t.cautions[L] || []).forEach(function (c) { html += '<li>' + esc(c) + '</li>'; });
+  html += '</ul></div>';
+
+  html += '<button type="button" class="btn-primary" data-act="ask" data-q="' + escAttr(t.ask[L]) + '">' +
+    '<svg><use href="#i-chat"></use></svg>' + esc(T('tgt.ask', L)) + '</button>';
 
   openSheet(html);
 }
@@ -3634,6 +4514,10 @@ function bindEvents() {
       openSymptom(t.getAttribute('data-id'));
       return;
     }
+    if (act === 'target') {
+      openTarget(t.getAttribute('data-id'));
+      return;
+    }
     if (act === 'upgrade') { openUpgrade(); return; }
     if (act === 'reset') {
       state.quota = { date: todayKey(), used: 0 };
@@ -3658,6 +4542,8 @@ function renderAll() {
   renderScentMini();
   renderIntroPills();
   renderSymptoms();
+  renderTargets();
+  renderTouch();
   renderLibrary();
   renderQuota();
   renderThread();
@@ -3675,7 +4561,7 @@ function boot() {
 
   /* PWA 바로가기(?view=lib|sym|chat) */
   try {
-    var m = (location.search || '').match(/view=(chat|sym|lib)/);
+    var m = (location.search || '').match(/view=(chat|sym|touch|lib)/);
     if (m) goView(m[1]);
   } catch (e) {}
 
