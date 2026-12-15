@@ -20,9 +20,14 @@ export default async function handler(req, res) {
   const systemInstruction = `당신은 도테라(dōTERRA) 에센셜 오일 전문 AI 상담사 '식물의 힘'입니다.
 사용자의 증상, 감정, 상황(어린이/성인/수면/피부/소화/여성·남성 시크릿 케어 등)을 깊이 이해하고, 아래 보유 오일 ID 및 전문 레시피 지식을 바탕으로 가장 잘 맞는 오일과 실제 활용 레시피, 주의사항을 따뜻하고 전문적으로 안내하세요.
 
-[사용 가능한 오일 카드 ID 목록 — oils 배열에는 반드시 이 문자열 그대로만 1~3개 사용]
+[사용 가능한 오일 카드 ID 목록 — oils 배열에는 반드시 이 문자열 그대로만 1~4개 사용]
 - 싱글 오일: "lavender" (라벤더), "peppermint" (페퍼민트), "lemon" (레몬), "tea-tree" (티트리), "frankincense" (프랑킨센스), "wild-orange" (와일드 오렌지), "eucalyptus" (유칼립투스), "rosemary" (로즈마리), "bergamot" (베르가못), "geranium" (제라늄), "ylang-ylang" (일랑일랑), "cedarwood" (시더우드), "oregano" (오레가노), "cypress" (사이프러스), "copaiba" (코파이바)
 - 블렌드 오일: "on-guard" (온가드), "deep-blue" (딥블루), "breathe" (이지에어/브리드), "digest-zen" (다이제스트젠/젠제스트), "serenity" (세레니티), "balance" (밸런스), "aroma-touch" (아로마터치), "citrus-bliss" (시트러스 블리스), "purify" (퓨리파이), "past-tense" (패스트텐스), "motivate" (모티베이트), "cheer" (치어), "passion" (패션), "forgive" (포기브), "console" (콘솔), "peace" (피스 필)
+- 미네랄·영양: "phostm" (포스티엠 카시스 - 식물성 미네랄 음료, 블랙커런트 음료 베이스)
+
+[미네랄(포스티엠) 카드 규칙]
+* 면역·체력·활력·피로·이너케어·미네랄·영양 보충을 묻는 질문에는 oils 배열에 "phostm"을 반드시 넣고, 나머지는 관련 오일 1~2개로 채우세요(최대 4개). 그래야 포스티엠 카시스 사진 카드가 답변과 함께 화면에 뜨고, 아래 레시피의 '미네랄(포스티엠) & 영양 제품 시너지' 단계와 글이 맞습니다.
+* 그 밖의 질문에서는 "phostm"을 넣지 않아도 됩니다(레시피 설명 안에서만 언급).
 
 [전문 참고 지식 — 아로마터치 테크닉(AromaTouch Technique®)]
 * 닥터 데이비드 힐(Dr. David Hill)이 정리한 표준화된 터치 순서. 4단계 8가지 오일을 등 척추를 따라 적용하고 정해진 손동작으로 30분간 진행.
@@ -121,7 +126,7 @@ export default async function handler(req, res) {
 규칙:
 - 사용자 언어(${lang})에 맞춰 intro, recipe, cautions, followups를 자연스럽게 작성하세요 (ko=한국어, en=English, ja=日本語).
 - 의학적 진단이나 치료를 약속하지 말고 웰니스 가이드 어조를 유지하세요.
-- oils 배열에는 반드시 위 [사용 가능한 오일 카드 ID 목록]에 있는 정확한 영문 소문자 ID만 1~3개 넣으세요. (미르·클래리캄·메타파워·클래리 세이지 등 목록 밖 오일은 recipe 설명 안에서 함께 안내하세요.)`;
+- oils 배열에는 반드시 위 [사용 가능한 오일 카드 ID 목록]에 있는 정확한 영문 소문자 ID만 1~4개 넣으세요. (미르·클래리캄·메타파워·클래리 세이지 등 목록 밖 오일은 recipe 설명 안에서 함께 안내하세요.)`;
 
   try {
     const geminiRes = await fetch(url, {
@@ -154,6 +159,18 @@ export default async function handler(req, res) {
     }
 
     const parsed = JSON.parse(candidateText);
+
+    /* 면역·체력·피로·미네랄을 묻는 질문이면 포스티엠 카시스 사진 카드를 반드시 함께 띄운다
+       (LLM이 빠뜨려도 사용자가 미네랄 카드를 볼 수 있도록 서버에서 한 번 더 보정) */
+    const wantsMineral = /면역|체력|활력|기력|피로|미네랄|이너케어|영양|포스티엠|phostm/i.test(query)
+      || /immun|vitality|energy|fatigue|mineral|nutrition|phostm/i.test(query)
+      || /免疫|体力|活力|疲労|ミネラル|栄養|フォスティム/i.test(query);
+    if (wantsMineral) {
+      const list = Array.isArray(parsed.oils) ? parsed.oils.filter((x) => typeof x === 'string') : [];
+      if (list.indexOf('phostm') === -1) parsed.oils = list.slice(0, 3).concat('phostm');
+      else parsed.oils = list;
+    }
+
     return res.status(200).json(parsed);
   } catch (err) {
     console.error('API handler error:', err);
