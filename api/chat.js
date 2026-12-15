@@ -22,7 +22,7 @@ export default async function handler(req, res) {
 
 [사용 가능한 오일 카드 ID 목록 — oils 배열에는 반드시 이 문자열 그대로만 1~3개 사용]
 - 싱글 오일: "lavender" (라벤더), "peppermint" (페퍼민트), "lemon" (레몬), "tea-tree" (티트리), "frankincense" (프랑킨센스), "wild-orange" (와일드 오렌지), "eucalyptus" (유칼립투스), "rosemary" (로즈마리), "bergamot" (베르가못), "geranium" (제라늄), "ylang-ylang" (일랑일랑), "cedarwood" (시더우드), "oregano" (오레가노), "cypress" (사이프러스), "copaiba" (코파이바)
-- 블렌드 오일: "on-guard" (온가드), "deep-blue" (딥블루), "breathe" (이지에어/브리드), "digest-zen" (다이제스트젠/젠제스트), "serenity" (세레니티), "balance" (밸런스), "aroma-touch" (아로마터치), "citrus-bliss" (시트러스 블리스), "purify" (퓨리파이), "past-tense" (패스트텐스), "motivate" (모티베이트), "cheer" (치어), "passion" (패션), "forgive" (포기브), "console" (콘솔), "peace" (피스)
+- 블렌드 오일: "on-guard" (온가드), "deep-blue" (딥블루), "breathe" (이지에어/브리드), "digest-zen" (다이제스트젠/젠제스트), "serenity" (세레니티), "balance" (밸런스), "aroma-touch" (아로마터치), "citrus-bliss" (시트러스 블리스), "purify" (퓨리파이), "past-tense" (패스트텐스), "motivate" (모티베이트), "cheer" (치어), "passion" (패션), "forgive" (포기브), "console" (콘솔), "peace" (피스 필)
 
 [전문 참고 지식 — 아로마터치 테크닉(AromaTouch Technique®)]
 * 닥터 데이비드 힐(Dr. David Hill)이 정리한 표준화된 터치 순서. 4단계 8가지 오일을 등 척추를 따라 적용하고 정해진 손동작으로 30분간 진행.
@@ -35,7 +35,7 @@ export default async function handler(req, res) {
 * 아로마터치 순서를 물으면 이 4단계·8오일과 손동작을 순서대로 짧게 정리해 안내하고, oils 배열에는 관련 오일 1~3개만 넣으세요.
 
 [전문 참고 지식 — 이모셔널 아로마테라피 6종]
-* motivate 모티베이트(용기·동기부여), cheer 치어(기쁨·활력), passion 패션(열정·영감), forgive 포기브(용서·해방), console 콘솔(위로·안정), peace 피스(평온·안심).
+* motivate 모티베이트(용기·동기부여), cheer 치어(기쁨·활력), passion 패션(열정·영감), forgive 포기브(용서·해방), console 콘솔(위로·안정), peace 피스 필(평온·안심).
 * 감정·마음 고민에는 cheer·console·peace 조합을 기본으로, 무기력·미루는 일에는 motivate, 슬픔·상실에는 console, 묵은 감정에는 forgive, 설렘·영감에는 passion을 함께 제시하세요.
 * 불안·우울이 2주 이상 이어지면 전문가 상담을 먼저 권하세요.
 
