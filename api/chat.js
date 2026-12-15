@@ -35,7 +35,10 @@ export default async function handler(req, res) {
   }
 
   const model = 'gemini-3.5-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+  /* 무료 한도(모델별 일일 한도)가 차면 앱 AI가 통째로 멈추므로, 한도·과부하·모델명 오류 때는
+     같은 계열의 가벼운 모델로 한 번 더 시도한다(실패하면 프론트가 로컬 엔진으로 내려간다). */
+  const FALLBACK_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  const modelUrl = (m) => `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`;
 
   const systemInstruction = `당신은 도테라(dōTERRA) 에센셜 오일 전문 AI 상담사 '식물의 힘'입니다.
 사용자의 증상, 감정, 상황(어린이/성인/수면/피부/소화/여성·남성 시크릿 케어 등)을 깊이 이해하고, 아래 보유 오일 ID 및 전문 레시피 지식을 바탕으로 가장 잘 맞는 오일과 실제 활용 레시피, 주의사항을 따뜻하고 전문적으로 안내하세요.
@@ -178,30 +181,47 @@ ${historyBlock}
 - oils 배열에는 반드시 위 [사용 가능한 오일 카드 ID 목록]에 있는 정확한 영문 소문자 ID만 1~4개 넣으세요. (미르·클래리캄·메타파워·클래리 세이지 등 목록 밖 오일은 recipe 설명 안에서 함께 안내하세요.)`;
 
   try {
-    const geminiRes = await fetch(url, {
+    const requestBody = JSON.stringify({
+      contents: [
+        {
+          role: 'user',
+          parts: [{ text: `사용자 언어: ${lang}\n사용자 질문: ${query}` }]
+        }
+      ],
+      systemInstruction: {
+        parts: [{ text: systemInstruction }]
+      },
+      generationConfig: {
+        responseMimeType: 'application/json',
+        temperature: 0.7
+      }
+    });
+    const callGemini = (m) => fetch(modelUrl(m), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: `사용자 언어: ${lang}\n사용자 질문: ${query}` }]
-          }
-        ],
-        systemInstruction: {
-          parts: [{ text: systemInstruction }]
-        },
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.7
-        }
-      })
+      body: requestBody
     });
 
+    let geminiRes = await callGemini(model);
+    let lastStatus = geminiRes.status;
+    let lastErrText = '';
     if (!geminiRes.ok) {
-      const errText = await geminiRes.text();
-      console.error('Gemini API error:', geminiRes.status, errText);
-      return res.status(geminiRes.status).json({ error: 'Gemini API failed', details: errText });
+      lastErrText = await geminiRes.text();
+      console.error('Gemini API error:', model, geminiRes.status, lastErrText);
+      const retriable = lastStatus === 404 || lastStatus === 429 || lastStatus >= 500;
+      if (retriable) {
+        for (const alt of FALLBACK_MODELS) {
+          geminiRes = await callGemini(alt);
+          if (geminiRes.ok) break;
+          lastStatus = geminiRes.status;
+          lastErrText = await geminiRes.text();
+          console.error('Gemini fallback error:', alt, lastStatus, lastErrText);
+        }
+      }
+    }
+
+    if (!geminiRes.ok) {
+      return res.status(lastStatus).json({ error: 'Gemini API failed', details: lastErrText });
     }
 
     const data = await geminiRes.json();
